@@ -1,9 +1,13 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 // Fades elements with the class "reveal" into view as you scroll.
+// Runs again every time the page (route) changes.
 export default function useReveal() {
+  const { pathname } = useLocation();
+
   useEffect(() => {
-    const elements = document.querySelectorAll(".reveal");
+    const elements = document.querySelectorAll(".reveal:not(.is-visible)");
 
     if (!("IntersectionObserver" in window)) {
       elements.forEach((el) => el.classList.add("is-visible"));
@@ -19,10 +23,10 @@ export default function useReveal() {
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 }

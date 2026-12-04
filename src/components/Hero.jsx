@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { features, heroImage, quickLinks, quoteOptions } from "../data.js";
 import Icon from "./Icon.jsx";
 
@@ -41,7 +42,8 @@ function DeviceMockup() {
   );
 }
 
-function QuoteBar({ onQuote }) {
+function QuoteBar() {
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     projectType: quoteOptions.projectType[0],
     service: quoteOptions.service[0],
@@ -52,8 +54,8 @@ function QuoteBar({ onQuote }) {
 
   const submit = (event) => {
     event.preventDefault();
-    onQuote({ ...form });
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    // Open the Contact page with the choices pre-filled in the form
+    navigate("/contact", { state: { quote: { ...form } } });
   };
 
   const fields = [
@@ -84,12 +86,12 @@ function QuoteBar({ onQuote }) {
   );
 }
 
-export default function Hero({ onQuote }) {
+export default function Hero() {
   return (
-    <section id="top" className="hero">
+    <section className="hero">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow reveal">Premium websites. Modern marketing.</p>
+          <p className="eyebrow reveal">Websites · Software · Marketing</p>
 
           <h1 className="hero-title reveal">
             Websites That <span className="gold">Impress.</span>
@@ -98,17 +100,17 @@ export default function Hero({ onQuote }) {
           </h1>
 
           <p className="hero-lead reveal">
-            Web design, development, ads and social media — crafted by one creative tech
-            team for businesses that want to stand out.
+            Websites, custom software systems, ads and social media — crafted by one
+            creative tech team for businesses that want to stand out.
           </p>
 
           <div className="hero-actions reveal">
-            <a href="#contact" className="btn btn-navy">
+            <Link to="/contact" className="btn btn-navy">
               Start a project <Icon name="chevron" size={16} />
-            </a>
-            <a href="#services" className="btn btn-outline">
+            </Link>
+            <Link to="/services" className="btn btn-outline">
               Explore services <Icon name="chevron" size={16} />
-            </a>
+            </Link>
           </div>
 
         </div>
@@ -122,18 +124,18 @@ export default function Hero({ onQuote }) {
 
           <nav className="quick-links" aria-label="Quick links">
             {quickLinks.map((link) => (
-              <a key={link.label} href={link.href} className="quick-link">
+              <Link key={link.label} to={link.to} className="quick-link">
                 <span className="quick-icon"><Icon name={link.icon} size={16} /></span>
                 <span>{link.label}</span>
                 <Icon name="chevron" size={14} className="quick-chevron" />
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
       </div>
 
       <div className="container">
-        <QuoteBar onQuote={onQuote} />
+        <QuoteBar />
 
         <ul className="feature-strip reveal">
           {features.map((feature) => (

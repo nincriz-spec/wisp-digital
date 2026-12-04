@@ -1,28 +1,34 @@
-import { useState } from "react";
+import { Route, Routes } from "react-router-dom";
 import useReveal from "./hooks/useReveal.js";
+import ScrollManager from "./components/ScrollManager.jsx";
 import Header from "./components/Header.jsx";
-import Hero from "./components/Hero.jsx";
-import Services from "./components/Services.jsx";
-import Process from "./components/Process.jsx";
-import Team from "./components/Team.jsx";
-import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import ChatButton from "./components/ChatButton.jsx";
+import Home from "./pages/Home.jsx";
+import Services from "./pages/Services.jsx";
+import About from "./pages/About.jsx";
+import Work from "./pages/Work.jsx";
+import Contact from "./pages/Contact.jsx";
+import Privacy from "./pages/Privacy.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 export default function App() {
   useReveal();
-  // Filled in by the "Get a quote" bar in the hero, then used by the contact form
-  const [quote, setQuote] = useState(null);
 
   return (
     <>
+      <ScrollManager />
       <Header />
       <main>
-        <Hero onQuote={setQuote} />
-        <Services />
-        <Process />
-        <Team />
-        <Contact quote={quote} />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
       <Footer />
       <ChatButton />

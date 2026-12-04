@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { company, navLinks } from "../data.js";
 import Icon from "./Icon.jsx";
 
@@ -22,6 +23,7 @@ export function Logo({ light = false }) {
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -30,31 +32,37 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
+  // Close the mobile menu whenever the page changes
+  useEffect(() => setMenuOpen(false), [pathname]);
 
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <nav className="container nav">
-        <a href="#top" className="logo" aria-label={`${company.name} home`} onClick={closeMenu}>
+      <nav className="container nav" aria-label="Main">
+        <Link to="/" className="logo" aria-label={`${company.name} home`}>
           <Logo />
-        </a>
+        </Link>
 
         <div className={`nav-links ${menuOpen ? "open" : ""}`} id="nav-links">
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="nav-link" onClick={closeMenu}>
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              className={({ isActive }) => `nav-link ${isActive ? "is-active" : ""}`}
+            >
               {link.label}
-            </a>
+            </NavLink>
           ))}
-          <a href="#contact" className="btn btn-navy nav-cta-mobile" onClick={closeMenu}>
+          <Link to="/contact" className="btn btn-navy nav-cta-mobile">
             Book a call
-          </a>
+          </Link>
         </div>
 
         <div className="nav-right">
-          <a href="#contact" className="btn btn-navy btn-icon-end nav-cta">
+          <Link to="/contact" className="btn btn-navy btn-icon-end nav-cta">
             Book a call
             <span className="btn-icon-box"><Icon name="calendar" size={16} /></span>
-          </a>
+          </Link>
           <button
             className="nav-toggle"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
