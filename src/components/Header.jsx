@@ -1,11 +1,21 @@
 import { useEffect, useState } from "react";
 import { company, navLinks } from "../data.js";
+import Icon from "./Icon.jsx";
 
-export function WispMark({ className = "" }) {
+export function Logo({ light = false }) {
   return (
-    <svg className={`wisp-mark ${className}`} width="38" height="14" viewBox="0 0 38 14" aria-hidden="true">
-      <path d="M2 10 C 8 3, 14 3, 20 8 S 30 12, 36 4" />
-    </svg>
+    <span className={`logo-lockup ${light ? "is-light" : ""}`}>
+      <span className="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40">
+          <path d="M6 12 L13 29 L20 15 L27 29 L34 12" />
+          <path d="M9 34 C 15 30, 23 30, 31 34" className="logo-wisp" />
+        </svg>
+      </span>
+      <span className="logo-words">
+        <span className="logo-name">WISP</span>
+        <span className="logo-sub">DIGITAL</span>
+      </span>
+    </span>
   );
 }
 
@@ -14,7 +24,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -23,23 +33,11 @@ export default function Header() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`site-header ${scrolled || menuOpen ? "is-solid" : ""}`}>
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <nav className="container nav">
         <a href="#top" className="logo" aria-label={`${company.name} home`} onClick={closeMenu}>
-          <WispMark />
-          <span className="logo-text">{company.name}</span>
+          <Logo />
         </a>
-
-        <button
-          className="nav-toggle"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="nav-links"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span></span>
-          <span></span>
-        </button>
 
         <div className={`nav-links ${menuOpen ? "open" : ""}`} id="nav-links">
           {navLinks.map((link) => (
@@ -47,9 +45,26 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <a href="#contact" className="btn btn-gold btn-sm" onClick={closeMenu}>
-            Start a project
+          <a href="#contact" className="btn btn-navy nav-cta-mobile" onClick={closeMenu}>
+            Book a call
           </a>
+        </div>
+
+        <div className="nav-right">
+          <a href="#contact" className="btn btn-navy btn-icon-end nav-cta">
+            Book a call
+            <span className="btn-icon-box"><Icon name="calendar" size={16} /></span>
+          </a>
+          <button
+            className="nav-toggle"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="nav-links"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span></span>
+            <span></span>
+          </button>
         </div>
       </nav>
     </header>
