@@ -425,7 +425,7 @@ export const values = [
 export const team = [
   {
     name: "Crizel",
-    role: "Founder · Full-Stack Web Developer",
+    role: "Founder · Lead Developer",
     bio: "Crizel founded Wisp Digital and builds every website and software system the team delivers — turning ideas into fast, reliable and beautiful digital products.",
     skills: ["Web development", "Software systems", "React", "Project leadership"],
     links: [],
