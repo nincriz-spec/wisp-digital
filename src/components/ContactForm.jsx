@@ -19,11 +19,13 @@ export default function ContactForm({ quote }) {
   // Pre-fill the form when someone arrives from the "Get a quote" bar
   useEffect(() => {
     if (!quote) return;
-    setPicked([quote.service]);
-    setValues((prev) => ({
-      ...prev,
-      message: `Project type: ${quote.projectType}\nTimeline: ${quote.timeline}\n\n`,
-    }));
+    if (quote.service) setPicked([quote.service]);
+    const lines = [
+      quote.package && `Package: ${quote.package}`,
+      quote.projectType && `Project type: ${quote.projectType}`,
+      quote.timeline && `Timeline: ${quote.timeline}`,
+    ].filter(Boolean);
+    setValues((prev) => ({ ...prev, message: `${lines.join("\n")}\n\n` }));
   }, [quote]);
 
   const handleChange = (event) => {

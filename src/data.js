@@ -52,13 +52,17 @@ export const features = [
   { icon: "design", title: "Custom design", text: "Made for your brand, not a template" },
   { icon: "mobile", title: "Mobile-first", text: "Looks great on every screen" },
   { icon: "team", title: "One team", text: "Tech, design and marketing together" },
-  { icon: "support", title: "Ongoing care", text: "Updates and support after launch" },
+  { icon: "support", title: "Ongoing care", text: "Monthly maintenance plans" },
 ];
 
-// Services: short text for cards, plus details for the Services page
+// Services: short text for cards, details for the Services page, and each service's
+// own packages (shown on /services/<id>, e.g. /services/websites). No prices are shown.
+// - scope: what the package covers (pages, designs, platforms…)
+// - extras: ongoing costs shown on every package of that service
 export const services = [
   {
     id: "websites",
+    packageTitle: "Website",
     icon: "website",
     title: "Websites",
     text: "Elegant, fast and mobile-ready websites — from landing pages to complete business sites.",
@@ -70,11 +74,60 @@ export const services = [
       "Development and launch",
       "Contact forms and WhatsApp buttons",
       "Basic SEO setup so Google can find you",
-      "Updates and support after launch",
+      "Optional monthly maintenance",
+    ],
+    quoteName: "Website",
+    extras: [
+      { label: "Domain name", period: "per year" },
+      { label: "Maintenance", period: "per month" },
+    ],
+    packages: [
+      {
+        id: "basic",
+        name: "Basic",
+        tagline: "Get your business online",
+        bestFor: "A clean, professional website — just like this Wisp Digital site you're on now.",
+        scope: "Up to 5 pages",
+        includes: [
+          "Mobile-friendly, responsive design",
+          "Contact form and WhatsApp button",
+          "Basic SEO setup",
+          "Launch and setup",
+        ],
+      },
+      {
+        id: "business",
+        name: "Business",
+        tagline: "Grow with a complete brand presence",
+        bestFor: "Growing businesses, clinics and established companies.",
+        featured: true,
+        scope: "6–10 pages",
+        includes: [
+          "Everything in Basic",
+          "Custom branding",
+          "Content management system (edit your own content)",
+          "Appointment booking or inquiry system",
+          "Customer login and sign-up",
+        ],
+      },
+      {
+        id: "premium",
+        name: "Premium",
+        tagline: "Fully customized for your business",
+        bestFor: "Businesses that need a website built entirely around how they work.",
+        scope: "Fully customized",
+        includes: [
+          "Everything in Business",
+          "Pages and features planned together with you",
+          "Fully custom design",
+          "Custom features built around your workflow",
+        ],
+      },
     ],
   },
   {
     id: "software",
+    packageTitle: "Software System",
     icon: "code",
     title: "Software Systems",
     text: "Custom web apps and business systems — booking, inventory, dashboards and more, built around how you work.",
@@ -86,11 +139,62 @@ export const services = [
       "Admin dashboards and reports",
       "User accounts and secure logins",
       "Connections to tools you already use",
-      "Maintenance, updates and support",
+      "Optional monthly maintenance",
+    ],
+    quoteName: "Software system",
+    extras: [
+      { label: "Domain name", period: "per year" },
+      { label: "Maintenance", period: "per month" },
+    ],
+    packages: [
+      {
+        id: "basic",
+        name: "Basic",
+        tagline: "A simple tool for your business",
+        bestFor: "Small businesses replacing paper records or spreadsheets.",
+        scope: "1 core feature",
+        includes: [
+          "One system, such as booking, inventory or records",
+          "Simple admin dashboard",
+          "Secure login for your team",
+          "Works on computers and phones",
+          "Setup and launch",
+        ],
+      },
+      {
+        id: "business",
+        name: "Business",
+        tagline: "A complete business system",
+        bestFor: "Growing businesses that need several tools working together.",
+        featured: true,
+        scope: "Multiple connected features",
+        includes: [
+          "Everything in Basic",
+          "Accounts for staff and customers",
+          "Different access levels for each role",
+          "Reports and data exports",
+          "Regular data backups",
+        ],
+      },
+      {
+        id: "premium",
+        name: "Premium",
+        tagline: "Fully customized platform",
+        bestFor: "Businesses that need software built entirely around how they work.",
+        scope: "Fully customized",
+        includes: [
+          "Everything in Business",
+          "Features planned together with you",
+          "Built around your exact workflow",
+          "Connections to other apps you use",
+          "Ready to grow with your business",
+        ],
+      },
     ],
   },
   {
     id: "ads",
+    packageTitle: "Ads & Visuals",
     icon: "ads",
     title: "Ads & Visuals",
     text: "Ad creatives, social graphics and brand visuals that stop the scroll and stay on-brand.",
@@ -103,9 +207,53 @@ export const services = [
       "Brand visuals and templates",
       "Designs sized for every platform",
     ],
+    quoteName: "Ads & visuals",
+    extras: [],
+    packages: [
+      {
+        id: "basic",
+        name: "Basic",
+        tagline: "Starter visuals",
+        bestFor: "Businesses that need a few great designs for social media or ads.",
+        scope: "Up to 5 designs",
+        includes: [
+          "Social media posts or ad creatives",
+          "Sized for Facebook, Instagram and TikTok",
+          "Designs that match your brand",
+        ],
+      },
+      {
+        id: "business",
+        name: "Business",
+        tagline: "A full set for your campaigns",
+        bestFor: "Businesses running regular promotions and ads.",
+        featured: true,
+        scope: "Up to 15 designs",
+        includes: [
+          "Everything in Basic",
+          "Posts, stories and ad creatives",
+          "Banners and promotional materials",
+          "Reusable brand templates",
+        ],
+      },
+      {
+        id: "premium",
+        name: "Premium",
+        tagline: "Your complete brand visuals",
+        bestFor: "Brands that want a consistent look everywhere they appear.",
+        scope: "Fully customized",
+        includes: [
+          "Everything in Business",
+          "Complete brand visual kit",
+          "Brand style guide",
+          "Campaign visuals for every platform",
+        ],
+      },
+    ],
   },
   {
     id: "marketing",
+    packageTitle: "Marketing & Sales",
     icon: "growth",
     title: "Marketing & Sales",
     text: "Campaigns and strategy that turn attention into real clients and steady growth.",
@@ -118,9 +266,59 @@ export const services = [
       "Promotions and launch campaigns",
       "Simple reports on what's working",
     ],
+    quoteName: "Marketing",
+    extras: [
+      { label: "Billing", period: "per month" },
+      { label: "Ad budget", period: "paid to the platforms" },
+    ],
+    packages: [
+      {
+        id: "basic",
+        name: "Basic",
+        tagline: "Get noticed",
+        bestFor: "Businesses starting to market themselves online.",
+        scope: "1 platform",
+        includes: [
+          "Simple marketing plan",
+          "Social media page setup and optimization",
+          "1 promotional campaign per month",
+          "Simple monthly report",
+        ],
+      },
+      {
+        id: "business",
+        name: "Business",
+        tagline: "Grow steadily",
+        bestFor: "Businesses ready to turn attention into regular clients.",
+        featured: true,
+        scope: "Up to 3 platforms",
+        includes: [
+          "Everything in Basic",
+          "Paid ads management",
+          "Audience targeting",
+          "Monthly campaigns and promotions",
+          "Detailed monthly report",
+        ],
+      },
+      {
+        id: "premium",
+        name: "Premium",
+        tagline: "Full-scale growth",
+        bestFor: "Businesses that want their marketing fully handled.",
+        scope: "Fully customized",
+        includes: [
+          "Everything in Business",
+          "Strategy planned together with you",
+          "Launch campaigns and promotions",
+          "Lead generation and sales support",
+          "Regular strategy meetings",
+        ],
+      },
+    ],
   },
   {
     id: "content",
+    packageTitle: "Content & Vlogs",
     icon: "video",
     title: "Content & Vlogs",
     text: "Reels, vlogs and social stories that give your brand a voice people remember.",
@@ -131,6 +329,49 @@ export const services = [
       "Brand vlogs and behind-the-scenes videos",
       "Social media posting and scheduling",
       "Captions and content calendars",
+    ],
+    quoteName: "Content & vlogs",
+    extras: [{ label: "Billing", period: "per month" }],
+    packages: [
+      {
+        id: "basic",
+        name: "Basic",
+        tagline: "Start showing up",
+        bestFor: "Businesses that want a steady presence on social media.",
+        scope: "Up to 4 reels per month",
+        includes: [
+          "Short reels or TikToks",
+          "Captions and hashtags",
+          "Posting on 1 platform",
+        ],
+      },
+      {
+        id: "business",
+        name: "Business",
+        tagline: "Tell your brand story",
+        bestFor: "Brands ready to grow an audience with regular content.",
+        featured: true,
+        scope: "Up to 8 reels + 1 vlog per month",
+        includes: [
+          "Everything in Basic",
+          "Brand vlog or behind-the-scenes video",
+          "Monthly content calendar",
+          "Posting and scheduling on up to 3 platforms",
+        ],
+      },
+      {
+        id: "premium",
+        name: "Premium",
+        tagline: "Your full content team",
+        bestFor: "Brands that want content to be a big part of their marketing.",
+        scope: "Fully customized",
+        includes: [
+          "Everything in Business",
+          "Content plan made together with you",
+          "Regular vlogs and on-location shoots",
+          "Posting on all your platforms",
+        ],
+      },
     ],
   },
 ];
@@ -170,10 +411,27 @@ export const team = [
   { name: "Genievive", role: "Marketing Executive" },
 ];
 
-// Your projects for the Work page. While this list is empty, the page shows "coming soon".
-// Example:
-// { title: "Bloom Café website", category: "Website", text: "A warm, mobile-first site for a local café.", image: "/work/bloom.jpg", link: "https://..." }
-export const projects = [];
+// Your finished projects. They appear on the Home page ("Recent work") and the Work page.
+// The first project is shown as the big featured card.
+// - image: optional screenshot in /public/work (e.g. "/work/itravel.jpg"). Without one,
+//   a styled browser preview is shown using "color" and "headline".
+// - logo: optional logo image in /public/work (e.g. "/work/itravel-logo.png"), shown on the
+//   Home page logo row. Without one, the project name is shown as a wordmark in "color".
+// - link: the live website (opens in a new tab)
+export const projects = [
+  {
+    title: "iTravel",
+    category: "Website",
+    text: "A travel website where visitors can search for places to stay, flights and tours — and keep all their trip plans in one place.",
+    highlights: ["Lodging and flight search", "Activities and tours", "Trip planning in one place"],
+    link: "https://itravelmemoirs.com",
+    linkLabel: "itravelmemoirs.com",
+    image: "",
+    logo: "/work/itravel-logo.png",
+    color: "#24453D",
+    headline: "Travel. Discover. Begin again.",
+  },
+];
 
 export const faqs = [
   {
@@ -194,7 +452,7 @@ export const faqs = [
   },
   {
     q: "What happens after my website launches?",
-    a: "We stay with you. We can handle updates, fixes and new content so your site keeps working well.",
+    a: "We can keep it running smoothly with a monthly maintenance plan that covers updates, fixes and small changes. Your domain name is renewed yearly.",
   },
   {
     q: "How do we get started?",

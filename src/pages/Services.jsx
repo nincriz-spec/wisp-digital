@@ -36,8 +36,8 @@ export default function Services() {
                 <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
                 <h2>{service.title}</h2>
                 <p className="service-intro">{service.intro}</p>
-                <Link to="/contact" className="btn btn-navy">
-                  Start your project <Icon name="arrow" size={16} />
+                <Link to={`/services/${service.id}`} className="btn btn-navy">
+                  See packages offered <Icon name="arrow" size={16} />
                 </Link>
               </div>
 

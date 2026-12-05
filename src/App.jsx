@@ -6,6 +6,7 @@ import Footer from "./components/Footer.jsx";
 import ChatButton from "./components/ChatButton.jsx";
 import Home from "./pages/Home.jsx";
 import Services from "./pages/Services.jsx";
+import ServicePackages from "./pages/ServicePackages.jsx";
 import About from "./pages/About.jsx";
 import Work from "./pages/Work.jsx";
 import Contact from "./pages/Contact.jsx";
@@ -23,6 +24,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/:serviceId" element={<ServicePackages />} />
           <Route path="/about" element={<About />} />
           <Route path="/work" element={<Work />} />
           <Route path="/contact" element={<Contact />} />

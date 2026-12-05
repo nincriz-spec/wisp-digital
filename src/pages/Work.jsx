@@ -1,30 +1,8 @@
 import { Link } from "react-router-dom";
 import { projects, services } from "../data.js";
 import Icon from "../components/Icon.jsx";
+import ProjectShowcase from "../components/Projects.jsx";
 import { CtaBand, PageHero } from "../components/Sections.jsx";
-
-function ProjectCard({ project }) {
-  const inner = (
-    <>
-      <div className="project-image">
-        {project.image ? <img src={project.image} alt={project.title} /> : <Icon name="website" size={36} />}
-      </div>
-      <div className="project-body">
-        <span className="project-category">{project.category}</span>
-        <h3>{project.title}</h3>
-        <p>{project.text}</p>
-      </div>
-    </>
-  );
-
-  return project.link ? (
-    <a href={project.link} className="project-card reveal" target="_blank" rel="noopener noreferrer">
-      {inner}
-    </a>
-  ) : (
-    <article className="project-card reveal">{inner}</article>
-  );
-}
 
 export default function Work() {
   return (
@@ -39,11 +17,7 @@ export default function Work() {
       <section className="section section-tight">
         <div className="container">
           {projects.length > 0 ? (
-            <div className="project-grid">
-              {projects.map((project) => (
-                <ProjectCard project={project} key={project.title} />
-              ))}
-            </div>
+            <ProjectShowcase />
           ) : (
             <div className="coming-soon reveal">
               <div className="coming-soon-copy">
