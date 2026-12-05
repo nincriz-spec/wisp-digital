@@ -4,7 +4,7 @@
 export const company = {
   name: "Wisp Digital",
   tagline: "Effortlessly elevated.",
-  email: "admin@hellowispdigital.com",
+  email: "admin@wispdigital.com",
   phone: "+63 966 549 4202",
   // Your WhatsApp number in international format, digits only (e.g. "15551234567").
   // Leave empty and the chat button opens the Contact page instead.
@@ -42,7 +42,7 @@ export const quickLinks = [
 
 // Options for the "Get a quote" bar
 export const quoteOptions = {
-  projectType: ["New website", "Software system", "Website redesign", "Online store", "Landing page", "Marketing only"],
+  projectType: ["New website", "Software subscription", "Website redesign", "Online store", "Landing page", "Marketing only"],
   service: ["Website", "Software system", "Ads & visuals", "Marketing", "Content & vlogs"],
   timeline: ["As soon as possible", "Within 1 month", "1–3 months", "Just exploring"],
 };
@@ -99,7 +99,7 @@ export const services = [
         id: "business",
         name: "Business",
         tagline: "Grow with a complete brand presence",
-        bestFor: "Growing businesses, clinics and established companies.",
+        bestFor: "Growing businesses and established companies.",
         featured: true,
         scope: "6–10 pages",
         includes: [
@@ -130,64 +130,78 @@ export const services = [
     packageTitle: "Software System",
     icon: "code",
     title: "Software Systems",
-    text: "Custom web apps and business systems — booking, inventory, dashboards and more, built around how you work.",
+    text: "Ready-to-use business systems you subscribe to monthly — bookings, records, staff, billing and more in one place.",
     intro:
-      "Every business works differently. We build custom software that fits the way you work — from simple internal tools to complete business systems your team uses every day.",
+      "Run your business on a system that's ready to use. You don't buy the software — you subscribe monthly, and we handle hosting, updates and security while you focus on your customers.",
     includes: [
-      "Custom web applications",
-      "Business systems like booking, inventory or POS",
-      "Admin dashboards and reports",
-      "User accounts and secure logins",
-      "Connections to tools you already use",
-      "Optional monthly maintenance",
+      "Monthly subscription — no big upfront cost",
+      "Your own private, secure workspace",
+      "Online booking and customer portal",
+      "Records, billing and inventory in one place",
+      "Staff accounts with different access levels",
+      "Hosting, updates and security included",
     ],
+    // Software is sold as a monthly subscription, so it shows "plans" instead of "packages"
+    subscription: true,
+    planWord: "plan",
+    ctaLabel: "Request a demo",
     quoteName: "Software system",
-    extras: [
-      { label: "Domain name", period: "per year" },
-      { label: "Maintenance", period: "per month" },
+    howItWorks: [
+      { icon: "calendar", title: "Billed monthly", text: "Subscribe to the plan that fits your business — no software to buy." },
+      { icon: "layers", title: "Your private workspace", text: "Your customers, staff and records are kept separate and secure." },
+      { icon: "support", title: "We run it for you", text: "Hosting, updates and security are part of your subscription." },
     ],
+    extras: [
+      { label: "Subscription", period: "billed monthly" },
+      { label: "Hosting and updates", period: "included" },
+    ],
+    note: "All plans are billed monthly, with hosting, updates and security included.",
     packages: [
       {
-        id: "basic",
-        name: "Basic",
-        tagline: "A simple tool for your business",
-        bestFor: "Small businesses replacing paper records or spreadsheets.",
-        scope: "1 core feature",
+        id: "starter",
+        name: "Starter",
+        tagline: "Get your business organized",
+        bestFor: "Small businesses moving from paper records and spreadsheets.",
+        scope: "Core business tools",
         includes: [
-          "One system, such as booking, inventory or records",
-          "Simple admin dashboard",
-          "Secure login for your team",
-          "Works on computers and phones",
-          "Setup and launch",
+          "Business dashboard",
+          "Appointment and booking calendar — no double bookings",
+          "Customer records",
+          "Automatic reminders for customers",
+          "Billing, digital invoices and receipts",
+          "Staff accounts with access levels",
         ],
       },
       {
         id: "business",
         name: "Business",
-        tagline: "A complete business system",
-        bestFor: "Growing businesses that need several tools working together.",
+        tagline: "The complete business system",
+        bestFor: "Businesses that want every part of their operations in one place.",
         featured: true,
-        scope: "Multiple connected features",
+        scope: "All features",
         includes: [
-          "Everything in Basic",
-          "Accounts for staff and customers",
-          "Different access levels for each role",
-          "Reports and data exports",
-          "Regular data backups",
+          "Everything in Starter",
+          "Customer portal — online booking, profiles, records, bills and notifications",
+          "Detailed records and history for every customer",
+          "Staff attendance — clock-in/out, breaks, overtime and timesheets",
+          "Staff management — schedules, leave requests and permissions",
+          "Inventory — stock levels, low-stock and expiry alerts, suppliers",
+          "Reports and analytics — revenue, bookings, customers and attendance",
+          "Different roles for owners, managers and staff",
         ],
       },
       {
-        id: "premium",
-        name: "Premium",
-        tagline: "Fully customized platform",
-        bestFor: "Businesses that need software built entirely around how they work.",
-        scope: "Fully customized",
+        id: "enterprise",
+        name: "Enterprise",
+        tagline: "Tailored to your business",
+        bestFor: "Larger businesses with special requirements.",
+        scope: "Custom setup",
         includes: [
           "Everything in Business",
-          "Features planned together with you",
-          "Built around your exact workflow",
-          "Connections to other apps you use",
-          "Ready to grow with your business",
+          "Connected to your business website",
+          "Custom features for your workflow",
+          "Help moving your existing records",
+          "Onboarding and staff training",
         ],
       },
     ],
@@ -403,12 +417,40 @@ export const values = [
   { title: "Together", text: "Development, design and marketing work as one team." },
 ];
 
-// Add a "photo" field later (e.g. photo: "/team/crizel.jpg") to show real photos.
+// Team members. Click a card on the About page to open their profile.
+// - photo: optional, e.g. "/team/crizel.jpg" (put the image in /public/team)
+// - bio: a short introduction shown in the profile
+// - skills: shown as tags in the profile
+// - links: optional, e.g. [{ label: "LinkedIn", url: "https://linkedin.com/in/..." }]
 export const team = [
-  { name: "Crizel", role: "Founder · Full-Stack Web Developer" },
-  { name: "Loraine", role: "Graphic & Visual Designer" },
-  { name: "Rex", role: "Social Media Specialist" },
-  { name: "Genievive", role: "Marketing Executive" },
+  {
+    name: "Crizel",
+    role: "Founder · Full-Stack Web Developer",
+    bio: "Crizel founded Wisp Digital and builds every website and software system the team delivers — turning ideas into fast, reliable and beautiful digital products.",
+    skills: ["Web development", "Software systems", "React", "Project leadership"],
+    links: [],
+  },
+  {
+    name: "Loraine",
+    role: "Co-Founder · Graphic & Visual Designer",
+    bio: "Loraine co-founded Wisp Digital and leads its visual side — from brand visuals to ad creatives — making sure everything the team creates looks polished and on-brand.",
+    skills: ["Graphic design", "Brand visuals", "Ad creatives", "Social media graphics"],
+    links: [],
+  },
+  {
+    name: "Rex",
+    role: "Social Media Specialist",
+    bio: "Rex manages social media for Wisp Digital and its clients, creating the posts, reels and vlogs that help brands grow their audience.",
+    skills: ["Social media", "Content creation", "Reels and vlogs"],
+    links: [],
+  },
+  {
+    name: "Genievive",
+    role: "Marketing Executive",
+    bio: "Genievive plans and runs marketing campaigns and works closely with clients, turning attention into real customers.",
+    skills: ["Marketing campaigns", "Client communication", "Sales support"],
+    links: [],
+  },
 ];
 
 // Your finished projects. They appear on the Home page ("Recent work") and the Work page.
@@ -439,8 +481,12 @@ export const faqs = [
     a: "It depends on the size of the project. A simple landing page is quicker than a full business website. We'll give you a clear timeline with your quote.",
   },
   {
-    q: "Can you build a custom system for my business?",
-    a: "Yes. Tell us how your business works and what slows you down — for example bookings, inventory or reports — and we'll suggest a system that fits.",
+    q: "Do I buy the software system?",
+    a: "No. Our software systems are monthly subscriptions. You pay monthly to use the platform, and we take care of hosting, updates and security. Your business information is kept in its own private, secure workspace.",
+  },
+  {
+    q: "Can the system be adjusted for my business?",
+    a: "Yes. Our Enterprise plan includes custom features and a connection to your website. Tell us how your business works and we'll suggest the right setup.",
   },
   {
     q: "Can you help with my existing website?",

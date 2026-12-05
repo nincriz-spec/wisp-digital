@@ -12,13 +12,17 @@ export default function ServicePackages() {
   const service = services.find((s) => s.id === serviceId);
 
   useEffect(() => {
-    if (service) document.title = `${service.packageTitle || service.title} Packages — ${company.name}`;
+    if (service) {
+      const label = service.subscription ? "Plans" : "Packages";
+      document.title = `${service.packageTitle || service.title} ${label} — ${company.name}`;
+    }
   }, [service]);
 
   if (!service) return <NotFound />;
 
   const others = services.filter((s) => s.id !== service.id);
   const name = service.packageTitle || service.title;
+  const plural = service.subscription ? "plans" : "packages";
   const billing = service.extras?.length
     ? service.extras.map((e) => `${e.label.toLowerCase()} (${e.period})`).join(" and ")
     : null;
@@ -26,9 +30,9 @@ export default function ServicePackages() {
   return (
     <>
       <PageHero
-        eyebrow={`${name} packages`}
+        eyebrow={service.subscription ? `${name} subscriptions` : `${name} packages`}
         title={name}
-        highlight="packages."
+        highlight={`${plural}.`}
         text={service.intro}
       />
 
@@ -39,21 +43,37 @@ export default function ServicePackages() {
         </Link>
       </div>
 
+      {service.subscription && (
+        <section className="section section-tight">
+          <div className="container">
+            <div className="how-grid">
+              {service.howItWorks.map((item) => (
+                <div className="how-card reveal" key={item.title}>
+                  <span className="service-icon"><Icon name={item.icon} size={20} /></span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="section section-tight">
         <div className="container">
           <Packages service={service} />
 
           <div className="packages-footer reveal">
             <p className="packages-note">
-              {billing && <>Ongoing costs for these packages: {billing}. </>}
-              Not sure which package fits? We'll help you choose.
+              {service.note ? <>{service.note} </> : billing && <>Ongoing costs for these packages: {billing}. </>}
+              Not sure which {service.subscription ? "plan" : "package"} fits? We'll help you choose.
             </p>
             <Link
               to="/contact"
               state={{ quote: { service: service.quoteName } }}
               className="btn btn-navy"
             >
-              Start your project <Icon name="arrow" size={16} />
+              {service.subscription ? "Request a demo" : "Start your project"} <Icon name="arrow" size={16} />
             </Link>
           </div>
         </div>
@@ -65,7 +85,7 @@ export default function ServicePackages() {
           <nav className="service-tabs reveal" aria-label="Other services">
             {others.map((s) => (
               <Link key={s.id} to={`/services/${s.id}`} className="service-tab">
-                <Icon name={s.icon} size={16} /> {s.packageTitle || s.title} packages
+                <Icon name={s.icon} size={16} /> {s.packageTitle || s.title} {s.subscription ? "plans" : "packages"}
               </Link>
             ))}
           </nav>

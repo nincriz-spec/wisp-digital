@@ -37,7 +37,7 @@ export default function Services() {
                 <h2>{service.title}</h2>
                 <p className="service-intro">{service.intro}</p>
                 <Link to={`/services/${service.id}`} className="btn btn-navy">
-                  See packages offered <Icon name="arrow" size={16} />
+                  {service.subscription ? "See subscription plans" : "See packages offered"} <Icon name="arrow" size={16} />
                 </Link>
               </div>
 

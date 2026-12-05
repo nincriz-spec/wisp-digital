@@ -54,14 +54,14 @@ export default function Header() {
             </NavLink>
           ))}
           <Link to="/contact" className="btn btn-navy nav-cta-mobile">
-            Book a call
+            Get a Quote
           </Link>
         </div>
 
         <div className="nav-right">
           <Link to="/contact" className="btn btn-navy btn-icon-end nav-cta">
-            Book a call
-            <span className="btn-icon-box"><Icon name="calendar" size={16} /></span>
+            Get a Quote
+            <span className="btn-icon-box"><Icon name="arrow" size={16} /></span>
           </Link>
           <button
             className="nav-toggle"

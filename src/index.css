@@ -1142,8 +1142,62 @@ a.contact-card:hover { border-color: var(--gold); }
 .back-arrow { display: inline-flex; transform: rotate(180deg); transition: transform 0.3s var(--ease); }
 .back-link:hover .back-arrow { transform: rotate(180deg) translateX(4px); }
 .packages-footer .packages-note { max-width: 640px; }
+.product-intro { max-width: 760px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+.product-intro h2 { font-size: clamp(40px, 5vw, 60px); letter-spacing: 0.04em; }
+.product-intro p:not(.eyebrow) { font-size: 17px; line-height: 1.7; color: #4E4943; }
+.how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.how-card { padding: 26px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 10px; }
+.how-card h3 { font-family: var(--serif); font-size: 24px; font-weight: 600; margin-top: 6px; }
+.how-card p { font-size: 15px; color: var(--muted); }
+@media (max-width: 760px) { .how-grid { grid-template-columns: 1fr; } }
 
 @media (max-width: 1080px) { .packages { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; } }
+
+
+/* Team cards (clickable) and profile popup */
+button.member { font: inherit; color: inherit; cursor: pointer; width: 100%; }
+button.member:hover .member-view { gap: 10px; color: var(--gold-text); }
+.member-view { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--navy); transition: gap 0.3s var(--ease), color 0.3s; }
+
+.profile-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(14, 26, 43, 0.35);
+}
+.profile-dialog::backdrop { background: rgba(14, 26, 43, 0.55); backdrop-filter: blur(4px); }
+.profile-dialog[open] { animation: profile-in 0.35s var(--ease); }
+@keyframes profile-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+.profile { position: relative; padding: 44px 36px 36px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.profile-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transform: rotate(45deg);
+}
+.profile-close:hover { background: var(--navy); color: var(--white); }
+.profile-avatar { width: 120px; height: 120px; font-size: 54px; margin-bottom: 10px; }
+.profile-name { font-family: var(--serif); font-size: 38px; font-weight: 600; line-height: 1.1; }
+.profile-role { font-size: 14px; font-weight: 600; color: var(--gold-text); }
+.profile-bio { margin-top: 10px; font-size: 16px; line-height: 1.7; color: #4E4943; }
+.profile-skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.profile-skills li { font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 999px; background: var(--cream-2); color: var(--navy); }
+.profile-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .profile-dialog[open] { animation: none; } }
 
 /* ---------- Focus ---------- */
 a:focus-visible, button:focus-visible, select:focus-visible {

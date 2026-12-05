@@ -5,6 +5,8 @@ import Icon from "./Icon.jsx";
 // with the chosen service and package already filled in.
 export default function Packages({ service }) {
   const { packages, extras = [] } = service;
+  const word = service.planWord || "package";
+  const cta = service.ctaLabel || "Get a quote";
 
   return (
     <div className="packages">
@@ -31,7 +33,7 @@ export default function Packages({ service }) {
 
           {extras.length > 0 && (
             <div className="package-extras">
-              <p className="example-title">Ongoing costs</p>
+              <p className="example-title">{service.subscription ? "Billing" : "Ongoing costs"}</p>
               {extras.map((extra) => (
                 <p className="extra-row" key={extra.label}>
                   <span>{extra.label}</span>
@@ -43,10 +45,10 @@ export default function Packages({ service }) {
 
           <Link
             to="/contact"
-            state={{ quote: { service: service.quoteName, package: `${service.packageTitle || service.title} — ${pkg.name} package` } }}
+            state={{ quote: { service: service.quoteName, package: `${service.packageTitle || service.title} — ${pkg.name} ${word}` } }}
             className={`btn btn-block ${pkg.featured ? "btn-gold" : "btn-navy"}`}
           >
-            Get a quote <Icon name="arrow" size={16} />
+            {cta} <Icon name="arrow" size={16} />
           </Link>
         </article>
       ))}

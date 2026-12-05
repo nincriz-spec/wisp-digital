@@ -1,4 +1,5 @@
 // Reusable building blocks shared by several pages.
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { services, steps, team } from "../data.js";
 import Icon from "./Icon.jsx";
@@ -61,23 +62,96 @@ export function ProcessSteps() {
   );
 }
 
-export function TeamGrid() {
+function Avatar({ member, className = "member-avatar" }) {
   return (
-    <div className="team">
-      {team.map((member) => (
-        <article className="member reveal" key={member.name}>
-          <div className="member-avatar">
-            {member.photo ? (
-              <img src={member.photo} alt={member.name} />
-            ) : (
-              <span aria-hidden="true">{member.name.charAt(0)}</span>
-            )}
-          </div>
-          <h3>{member.name}</h3>
-          <p>{member.role}</p>
-        </article>
-      ))}
+    <div className={className}>
+      {member.photo ? (
+        <img src={member.photo} alt={member.name} />
+      ) : (
+        <span aria-hidden="true">{member.name.charAt(0)}</span>
+      )}
     </div>
+  );
+}
+
+// Popup with a team member's profile
+function ProfileDialog({ member, onClose }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (member && dialog && !dialog.open) dialog.showModal();
+  }, [member]);
+
+  if (!member) return null;
+
+  // Close when clicking the dark area around the popup
+  const handleClick = (event) => {
+    if (event.target === ref.current) ref.current.close();
+  };
+
+  return (
+    <dialog
+      ref={ref}
+      className="profile-dialog"
+      onClose={onClose}
+      onClick={handleClick}
+      aria-labelledby="profile-name"
+    >
+      <div className="profile">
+        <button type="button" className="profile-close" aria-label="Close profile" onClick={() => ref.current.close()}>
+          <Icon name="plus" size={20} />
+        </button>
+        <Avatar member={member} className="member-avatar profile-avatar" />
+        <h3 id="profile-name" className="profile-name">{member.name}</h3>
+        <p className="profile-role">{member.role}</p>
+        {member.bio && <p className="profile-bio">{member.bio}</p>}
+        {member.skills?.length > 0 && (
+          <ul className="profile-skills" aria-label="Skills">
+            {member.skills.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+        )}
+        {member.links?.length > 0 && (
+          <div className="profile-links">
+            {member.links.map((link) => (
+              <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="text-link">
+                {link.label} <Icon name="arrow" size={14} />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </dialog>
+  );
+}
+
+export function TeamGrid() {
+  const [selected, setSelected] = useState(null);
+
+  return (
+    <>
+      <div className="team">
+        {team.map((member) => (
+          <button
+            type="button"
+            className="member reveal"
+            key={member.name}
+            onClick={() => setSelected(member)}
+            aria-haspopup="dialog"
+          >
+            <Avatar member={member} />
+            <h3>{member.name}</h3>
+            <p>{member.role}</p>
+            <span className="member-view">
+              View profile <Icon name="arrow" size={12} />
+            </span>
+          </button>
+        ))}
+      </div>
+      <ProfileDialog member={selected} onClose={() => setSelected(null)} />
+    </>
   );
 }
 
