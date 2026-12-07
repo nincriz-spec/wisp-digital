@@ -2,15 +2,16 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 // Fades elements with the class "reveal" into view as you scroll.
-// Runs again every time the page (route) changes.
+// Visibility is stored in a data attribute (data-visible) so React
+// re-renders (like opening an FAQ) can never hide an element again.
 export default function useReveal() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const elements = document.querySelectorAll(".reveal:not(.is-visible)");
+    const show = (el) => el.setAttribute("data-visible", "");
 
     if (!("IntersectionObserver" in window)) {
-      elements.forEach((el) => el.classList.add("is-visible"));
+      document.querySelectorAll(".reveal").forEach(show);
       return;
     }
 
@@ -18,7 +19,7 @@ export default function useReveal() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            show(entry.target);
             observer.unobserve(entry.target);
           }
         });
@@ -26,7 +27,17 @@ export default function useReveal() {
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const watch = () =>
+      document.querySelectorAll(".reveal:not([data-visible])").forEach((el) => observer.observe(el));
+    watch();
+
+    // Also catch elements that appear later (tabs, popups, new sections)
+    const mutations = new MutationObserver(watch);
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+    };
   }, [pathname]);
 }

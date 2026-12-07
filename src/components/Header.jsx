@@ -6,12 +6,13 @@ import Icon from "./Icon.jsx";
 export function Logo({ light = false }) {
   return (
     <span className={`logo-lockup ${light ? "is-light" : ""}`}>
-      <span className="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" width="40" height="40">
-          <path d="M6 12 L13 29 L20 15 L27 29 L34 12" />
-          <path d="M9 34 C 15 30, 23 30, 31 34" className="logo-wisp" />
-        </svg>
-      </span>
+      <img
+        className="logo-mark-img"
+        src={light ? "/brand/wisp-mark-white.png" : "/brand/wisp-mark.png"}
+        alt=""
+        width="480"
+        height="258"
+      />
       <span className="logo-words">
         <span className="logo-name">WISP</span>
         <span className="logo-sub">DIGITAL</span>
@@ -37,6 +38,21 @@ export default function Header() {
 
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="top-bar">
+        <div className="container top-bar-inner">
+          <span className="top-bar-tagline">{company.tagline}</span>
+          <span className="top-bar-contact">
+            <a href={`mailto:${company.email}`}>
+              <Icon name="mail" size={14} /> {company.email}
+            </a>
+            {company.whatsapp && (
+              <a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                <Icon name="chat" size={14} /> WhatsApp {company.phone}
+              </a>
+            )}
+          </span>
+        </div>
+      </div>
       <nav className="container nav" aria-label="Main">
         <Link to="/" className="logo" aria-label={`${company.name} home`}>
           <Logo />

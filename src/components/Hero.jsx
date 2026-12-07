@@ -3,6 +3,23 @@ import { Link, useNavigate } from "react-router-dom";
 import { features, heroImage, quickLinks, quoteOptions } from "../data.js";
 import Icon from "./Icon.jsx";
 
+// Small decorative pieces (hidden from screen readers)
+export function Sparkle({ className = "" }) {
+  return (
+    <svg className={`sparkle ${className}`} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 0c.9 6.2 5.8 11.1 12 12-6.2.9-11.1 5.8-12 12-.9-6.2-5.8-11.1-12-12C6.2 11.1 11.1 6.2 12 0z" />
+    </svg>
+  );
+}
+
+export function Cloud({ className = "" }) {
+  return (
+    <svg className={`cloud ${className}`} viewBox="0 0 120 60" aria-hidden="true">
+      <path d="M30 56a22 22 0 0 1-2-43.9A28 28 0 0 1 81 12a20 20 0 0 1 20 22 11 11 0 0 1-1 22z" />
+    </svg>
+  );
+}
+
 function DeviceMockup() {
   return (
     <div className="devices" aria-hidden="true">
@@ -86,17 +103,47 @@ function QuoteBar() {
   );
 }
 
+// Scrolling ribbon of what we do
+const ribbonWords = ["Websites", "Software systems", "Ad creatives", "Social media", "Marketing", "Reels & vlogs", "Branding"];
+
+export function Ribbon() {
+  const row = (hidden) => (
+    <div className="ribbon-row" aria-hidden={hidden || undefined}>
+      {ribbonWords.map((word) => (
+        <span className="ribbon-item" key={word}>
+          {word} <Sparkle className="ribbon-star" />
+        </span>
+      ))}
+    </div>
+  );
+  return (
+    <div className="ribbon" role="presentation">
+      <div className="ribbon-track">
+        {row(false)}
+        {row(true)}
+      </div>
+    </div>
+  );
+}
+
 export default function Hero() {
   return (
     <section className="hero">
+      <div className="hero-sky" aria-hidden="true">
+        <Sparkle className="sp sp-1" />
+        <Sparkle className="sp sp-2" />
+      </div>
+
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow reveal">Websites · Software · Marketing</p>
+          <p className="hero-badge reveal">
+            <span className="pulse-dot"></span> Websites · Software · Marketing
+          </p>
 
           <h1 className="hero-title reveal">
-            Websites That <span className="gold">Impress.</span>
+            Websites That <span className="pop pop-sun">Impress.</span>
             <br />
-            Brands That <span className="gold">Rise.</span>
+            Brands That <span className="pop pop-sky">Rise.</span>
           </h1>
 
           <p className="hero-lead reveal">
@@ -112,15 +159,28 @@ export default function Hero() {
               Explore services <Icon name="chevron" size={16} />
             </Link>
           </div>
-
         </div>
 
         <div className="hero-visual reveal">
+          <Cloud className="hv-cloud hv-cloud-1" />
+          <Cloud className="hv-cloud hv-cloud-2" />
+          <Cloud className="hv-cloud hv-cloud-3" />
+          <span className="hv-sun" aria-hidden="true"></span>
+
           {heroImage ? (
             <img className="hero-photo" src={heroImage} alt="The Wisp Digital team at work" />
           ) : (
             <DeviceMockup />
           )}
+
+          <div className="float-badge fb-1" aria-hidden="true">
+            <span className="fb-icon"><Icon name="check" size={14} /></span>
+            Site launched!
+          </div>
+          <div className="float-badge fb-2" aria-hidden="true">
+            <span className="fb-icon"><Icon name="growth" size={14} /></span>
+            More leads
+          </div>
 
           <nav className="quick-links" aria-label="Quick links">
             {quickLinks.map((link) => (
@@ -149,6 +209,8 @@ export default function Hero() {
           ))}
         </ul>
       </div>
+
+      <Ribbon />
     </section>
   );
 }
