@@ -48,17 +48,40 @@ export function ServiceCards() {
   );
 }
 
+// Extra detail for each step (icon + what the client gets)
+const stepExtras = [
+  { icon: "chat", get: "A clear plan and quote" },
+  { icon: "design", get: "Designs you approve" },
+  { icon: "code", get: "Your project, built and tested" },
+  { icon: "growth", get: "Launch, support and growth" },
+];
+
 export function ProcessSteps() {
   return (
-    <ol className="steps">
-      {steps.map((step, index) => (
-        <li className="step reveal" key={step.title}>
-          <span className="step-num">{String(index + 1).padStart(2, "0")}</span>
-          <h3>{step.title}</h3>
-          <p>{step.text}</p>
-        </li>
-      ))}
-    </ol>
+    <div className="process">
+      <ol className="steps">
+        {steps.map((step, index) => {
+          const extra = stepExtras[index] || stepExtras[0];
+          return (
+            <li className="step reveal" key={step.title}>
+              <div className="step-top">
+                <span className="step-icon"><Icon name={extra.icon} size={20} /></span>
+                <span className="step-num">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+              <div className="step-get">
+                <span className="step-get-label">You get</span>
+                <span className="step-get-text">
+                  <Icon name="check" size={14} /> {extra.get}
+                </span>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+
+    </div>
   );
 }
 
@@ -152,6 +175,24 @@ export function TeamGrid() {
       </div>
       <ProfileDialog member={selected} onClose={() => setSelected(null)} />
     </>
+  );
+}
+
+// Small row of team avatars (Home page "Who we are")
+export function TeamStrip() {
+  return (
+    <Link to="/about" className="team-strip">
+      <span className="team-strip-avatars">
+        {team.map((member) => (
+          <Avatar member={member} className="team-strip-avatar" key={member.name} />
+        ))}
+      </span>
+      <span className="team-strip-text">
+        <strong>Meet the team</strong>
+        <small>{team.map((m) => m.name).join(" · ")}</small>
+      </span>
+      <Icon name="arrow" size={16} />
+    </Link>
   );
 }
 

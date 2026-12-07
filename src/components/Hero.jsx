@@ -161,53 +161,59 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-visual reveal">
-          <Cloud className="hv-cloud hv-cloud-1" />
-          <Cloud className="hv-cloud hv-cloud-2" />
-          <Cloud className="hv-cloud hv-cloud-3" />
-          <span className="hv-sun" aria-hidden="true"></span>
+        <div className="hero-visual hv2 reveal" aria-hidden="true">
+          <span className="hv2-grid"></span>
+          <span className="hv2-ring hv2-ring-1"></span>
+          <span className="hv2-ring hv2-ring-2"></span>
+          <span className="hv2-ring hv2-ring-3"></span>
+          <span className="hv2-glow"></span>
+          <svg className="hv2-wisp" viewBox="0 0 300 200">
+            <defs>
+              <linearGradient id="wispGold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#F3E2B8" stopOpacity="0" />
+                <stop offset="0.35" stopColor="#F0D9A4" />
+                <stop offset="0.7" stopColor="#DDB872" />
+                <stop offset="1" stopColor="#C79D55" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path className="w1" d="M10 120 C 60 60, 110 160, 160 100 S 250 50, 290 90" />
+            <path className="w2" d="M20 140 C 80 95, 120 175, 175 125 S 255 85, 285 115" />
+            <path className="w3" d="M35 98 C 85 45, 135 130, 180 80 S 245 40, 275 62" />
+            <circle className="wisp-dot" cx="160" cy="100" r="4" />
+          </svg>
 
-          {heroImage ? (
-            <img className="hero-photo" src={heroImage} alt="The Wisp Digital team at work" />
-          ) : (
-            <DeviceMockup />
-          )}
-
-          <div className="float-badge fb-1" aria-hidden="true">
-            <span className="fb-icon"><Icon name="check" size={14} /></span>
-            Site launched!
+          <div className="hv2-card hv2-card-site">
+            <div className="hv2-browser"><i></i><i></i><i></i><span>yourbrand.com</span></div>
+            <div className="hv2-card-row">
+              <span className="hv2-dot"><Icon name="check" size={13} /></span>
+              <span>
+                <strong>Website launched</strong>
+                <small>Fast · Mobile-ready · SEO</small>
+              </span>
+            </div>
           </div>
-          <div className="float-badge fb-2" aria-hidden="true">
-            <span className="fb-icon"><Icon name="growth" size={14} /></span>
-            More leads
+
+          <div className="hv2-card hv2-card-stats">
+            <small>Leads this month</small>
+            <strong className="hv2-big">+128%</strong>
+            <svg className="hv2-spark" viewBox="0 0 120 36" preserveAspectRatio="none">
+              <path d="M0 30 C 15 28, 22 24, 34 25 S 55 14, 68 16 S 92 6, 120 3" />
+            </svg>
           </div>
 
-          <nav className="quick-links" aria-label="Quick links">
-            {quickLinks.map((link) => (
-              <Link key={link.label} to={link.to} className="quick-link">
-                <span className="quick-icon"><Icon name={link.icon} size={16} /></span>
-                <span>{link.label}</span>
-                <Icon name="chevron" size={14} className="quick-chevron" />
-              </Link>
-            ))}
-          </nav>
+          <div className="hv2-card hv2-card-sys">
+            <span className="hv2-dot"><Icon name="code" size={13} /></span>
+            <span>
+              <strong>Business system</strong>
+              <span className="hv2-chips"><em>Bookings</em><em>Records</em><em>Staff</em></span>
+            </span>
+          </div>
         </div>
       </div>
 
       <div className="container">
         <QuoteBar />
 
-        <ul className="feature-strip reveal">
-          {features.map((feature) => (
-            <li className="feature" key={feature.title}>
-              <span className="feature-icon"><Icon name={feature.icon} size={20} /></span>
-              <span>
-                <span className="feature-title">{feature.title}</span>
-                <span className="feature-text">{feature.text}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
 
       <Ribbon />

@@ -55,7 +55,7 @@ export default function Header() {
       </div>
       <nav className="container nav" aria-label="Main">
         <Link to="/" className="logo" aria-label={`${company.name} home`}>
-          <Logo />
+          <Logo light />
         </Link>
 
         <div className={`nav-links ${menuOpen ? "open" : ""}`} id="nav-links">

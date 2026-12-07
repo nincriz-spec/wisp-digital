@@ -1,0 +1,183 @@
+/* ==========================================================
+   Wisp Digital — navy & gold layer (loaded after bold.css)
+   Deep navy pages, rich gold accents (from the logo).
+   Delete the import in main.jsx to go back to the sand look.
+   ========================================================== */
+
+:root {
+  --sand: #E3C68A;          /* soft champagne gold (blocks & buttons) */
+  --sand-2: #D2AF6C;
+  --gold-grad: linear-gradient(135deg, #F3E2B8 0%, #E6CB91 50%, #D6B475 100%);
+  --cream-t: #F4EEE4;       /* soft white for text */
+  --bg: #0B1626;            /* page background */
+  --bg-2: #101E33;          /* alternate sections */
+  --card: #14243C;          /* cards */
+  --card-line: rgba(227, 198, 138, 0.18);
+  --text-soft: #B9C2CF;
+}
+
+body { background: var(--bg); color: var(--text-soft); }
+h1, h2, h3 { color: var(--white); }
+.gold, .pop { color: var(--gold-2); }
+.pop::after { background: var(--gold-2); }
+.eyebrow { color: var(--gold-2); }
+.hero-lead, .intro-copy, .page-lead, .service-intro, .story-text p, .contact-lead,
+.featured-copy p, .packages-note, .product-intro p:not(.eyebrow), .faq-answer, .prose { color: var(--text-soft); }
+.story-text p, .mv-text { color: var(--cream-t); }
+.text-link, .back-link, .member-view { color: var(--gold-2); }
+.text-link:hover { color: var(--white); }
+.text-link:hover { color: var(--gold-2); }
+
+/* Buttons: sand becomes the main button colour */
+.btn-navy { background: var(--gold-grad); color: var(--navy); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+.btn-navy:hover { background: linear-gradient(135deg, #F7EACB 0%, #EBD39F 50%, #DCBD80 100%); }
+.btn-outline { background: transparent; color: var(--white); border-color: rgba(227, 198, 138, 0.5); }
+.btn-outline:hover { background: var(--sand); color: var(--navy); border-color: var(--sand); }
+.btn-icon-box, .nav-cta .btn-icon-box { background: var(--navy); color: var(--gold-2); }
+
+/* Header: sand top bar, navy header */
+.top-bar { background: var(--gold-grad); color: var(--navy); }
+.top-bar-tagline, .top-bar-contact svg { color: var(--navy); }
+.top-bar-contact a:hover { color: #3A2A08; }
+.site-header { background: rgba(11, 22, 38, 0.9); border-bottom-color: var(--card-line); }
+.site-header.is-scrolled { border-color: var(--card-line); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.nav-link, .nav-link.is-active { color: var(--cream-t); }
+.nav-link::after { background: var(--gold-2); }
+.nav-link.is-active::after { background: var(--gold-2); }
+.logo-name { color: var(--white); }
+.logo-sub { color: var(--gold-2); }
+.nav-toggle { background: var(--card); border-color: var(--card-line); }
+.nav-toggle span { background: var(--sand); }
+@media (max-width: 760px) {
+  .nav-links { background: var(--bg); border-color: var(--card-line); }
+  .nav-link { border-color: var(--card-line); }
+}
+
+/* Hero: the twist — a sand panel on a navy page */
+.hero-badge { background: var(--card); border-color: var(--card-line); color: var(--cream-t); }
+.hero-visual {
+  background:
+    radial-gradient(circle at 82% 14%, rgba(255, 255, 255, 0.55), transparent 34%),
+    var(--gold-grad);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+.hero-visual::before { border-color: rgba(11, 22, 38, 0.3); }
+.hv-sun { background: radial-gradient(circle, #FFF6DA 0 50%, rgba(255, 246, 218, 0) 72%); }
+.cloud { fill: #fff; }
+.hv-cloud-1 { opacity: 0.7; }
+.hv-cloud-2 { opacity: 0.55; }
+.hv-cloud-3 { opacity: 0.6; }
+.laptop-screen { border-color: var(--navy); }
+.laptop-base { background: linear-gradient(#22344F, var(--navy)); }
+.phone { background: var(--navy); }
+.float-badge { background: var(--navy); color: var(--white); }
+.fb-icon { background: var(--gold-2); color: var(--navy); }
+.quick-link { background: rgba(11, 22, 38, 0.92); color: var(--white); border-color: rgba(11, 22, 38, 0.5); }
+.quick-link:hover { background: var(--navy); }
+.quick-icon { background: var(--gold-2); color: var(--navy); }
+.quick-chevron { color: var(--sand); }
+
+/* Quote bar & feature strip */
+.quote-bar, .feature-strip { background: var(--card); border-color: var(--card-line); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3); }
+.quote-field { border-color: var(--card-line); }
+.quote-label, .feature-text { color: var(--text-soft); }
+.quote-field select {
+  color: var(--sand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23EADBC2' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+.quote-field select option { color: var(--navy); }
+.quote-field:focus-within { background: rgba(255, 255, 255, 0.05); }
+.quote-icon { background: rgba(227, 198, 138, 0.1); color: var(--gold-2); }
+.quote-submit { background: var(--gold-2); color: var(--navy); }
+.quote-submit:hover { background: #E4C584; }
+.feature-title { color: var(--sand); }
+.feature-icon { background: var(--gold-grad); color: var(--navy); }
+
+/* Ribbon turns sand */
+.ribbon { background: var(--gold-grad); border-color: rgba(11, 22, 38, 0.15); }
+.ribbon-item { color: var(--navy); }
+.ribbon-star { color: var(--navy); }
+
+/* Sections */
+.section-cream { background: var(--bg-2); }
+.page-hero { background: radial-gradient(circle at 88% 0%, rgba(217, 182, 110, 0.16), transparent 42%), var(--bg); }
+
+/* Process section becomes sand for contrast */
+.section-cream:has(.steps) { background: var(--gold-grad); }
+.section-cream:has(.steps) h2, .section-cream:has(.steps) .step h3 { color: var(--navy); }
+.section-cream:has(.steps) .gold { color: #3A2A08; background-image: none; }
+.section-cream:has(.steps) .eyebrow { color: var(--navy); }
+.section-cream:has(.steps) .eyebrow::before, .section-cream:has(.steps) .eyebrow::after { background: var(--navy); }
+.section-cream:has(.steps) .steps::before { background: var(--navy); opacity: 0.35; }
+.section-cream:has(.steps) .step p { color: #2E2410; }
+.step-num { background: var(--navy); border-color: var(--navy); color: var(--gold-2); }
+
+/* Cards */
+.service-card, .member, .value-card, .how-card, .package, .mv-card, .faq-item, .contact-card,
+.project-card, .featured-project, .service-detail-card, .coming-soon, .contact-form {
+  background: var(--card);
+  border-color: var(--card-line);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+}
+.service-card p, .member p, .value-card p, .how-card p, .project-body p, .package-best,
+.contact-card-label, .example-title { color: var(--text-soft); }
+.service-icon { background: var(--gold-grad); color: var(--navy); }
+.service-card:hover .service-icon { background: var(--gold-2); }
+.member h3 { color: var(--white); }
+.contact-card-value, .package-pages, .includes li, .extra-row,
+.chips legend, .field span, .member-view { color: var(--sand); }
+.member-avatar { background: var(--gold-grad); color: var(--navy); box-shadow: 0 0 0 4px var(--card), 0 0 0 5.5px var(--gold-2); }
+.check { background: rgba(227, 198, 138, 0.12); color: var(--gold-2); }
+.package-name, .includes-title, .project-category, .value-num, .service-number { color: var(--gold-2); }
+.package.is-featured, .mv-card-dark { background: var(--gold-grad); border-color: transparent; }
+.package.is-featured *, .mv-card-dark .mv-text { color: var(--navy) !important; }
+.package.is-featured .btn-gold, .package.is-featured .btn-navy { background: var(--navy); color: var(--sand) !important; }
+.mv-card-dark .eyebrow { color: var(--navy) !important; }
+.mv-card-dark .eyebrow::before, .package.is-featured .check { background: var(--navy) !important; }
+.package.is-featured .check { color: var(--gold-2) !important; }
+.faq-question { color: var(--white); }
+.faq-toggle { background: rgba(227, 198, 138, 0.12); color: var(--sand); }
+.faq-item.is-open .faq-question { color: var(--white); }
+.faq-toggle { background: var(--gold-2); color: var(--navy); }
+.package-extras { border-color: var(--card-line); }
+.service-tab { background: var(--card); border-color: var(--card-line); color: var(--sand); }
+.service-tab:hover { background: var(--sand); color: var(--navy); }
+
+/* Form fields */
+.field input, .field textarea { background: rgba(255, 255, 255, 0.04); border-color: var(--card-line); color: var(--sand); }
+.field input::placeholder, .field textarea::placeholder { color: #8893A3; }
+.field input:focus, .field textarea:focus { background: rgba(255, 255, 255, 0.07); border-color: var(--gold-2); }
+.chip { background: transparent; border-color: var(--card-line); color: var(--sand); }
+.chip.is-active { background: var(--sand); color: var(--navy); border-color: var(--sand); }
+.form-note, .form-note a { color: var(--text-soft); }
+
+/* CTA band becomes sand */
+.cta-band {
+  background: radial-gradient(circle at 88% 15%, rgba(255, 255, 255, 0.35), transparent 32%), var(--gold-grad);
+  color: #2E2410;
+}
+.cta-band h2 { color: var(--navy); }
+.cta-band .gold-light { color: #3A2A08; }
+.cta-band p { color: #2E2410; }
+.cta-band .btn-gold { background: var(--navy); color: var(--sand); }
+.cta-band .btn-ghost-light { color: var(--navy); border-color: rgba(11, 22, 38, 0.4); }
+.cta-band .btn-ghost-light:hover { background: var(--navy); color: var(--sand); }
+
+/* Footer */
+.site-footer { background: #070F1B; border-top-color: var(--gold-2); }
+
+/* Profile popup & chat */
+.profile-dialog { background: var(--card); color: var(--text-soft); }
+.profile-name { color: var(--sand); }
+.profile-bio { color: var(--text-soft); }
+.profile-skills li { background: rgba(227, 198, 138, 0.12); color: var(--sand); }
+.profile-close { background: var(--bg); color: var(--sand); border-color: var(--card-line); }
+.chat-button { background: var(--gold-grad); color: var(--navy); border-color: transparent; }
+
+::selection { background: var(--gold-2); color: var(--navy); }
+
+/* Small fixes */
+.section-lead { color: var(--text-soft); }
+.logo-item { padding: 10px 22px; border-radius: 18px; background: var(--cream-t); }
+.feature-title { color: var(--white); }
+:root { --gold-2: #E3C68A; }

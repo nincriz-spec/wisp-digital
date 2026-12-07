@@ -473,6 +473,18 @@ export const projects = [
     color: "#24453D",
     headline: "Travel. Discover. Begin again.",
   },
+  {
+    title: "Offbeatz",
+    category: "Online shop",
+    text: "An online streetwear shop for the Offbeatz brand — shoppers browse the latest drops by category and order shirts, caps, hoodies and jerseys in a few taps.",
+    highlights: ["Online shop with shopping bag", "Shop by category", "Chat with the store"],
+    link: "https://offbeatz-shop.onrender.com",
+    linkLabel: "offbeatz-shop.onrender.com",
+    image: "",
+    logo: "/work/offbeatz-logo.png",
+    color: "#140C0A",
+    headline: "Built different.",
+  },
 ];
 
 export const faqs = [

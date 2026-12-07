@@ -39,7 +39,19 @@ export function FeaturedProject({ project }) {
   return (
     <article className="featured-project reveal">
       <div className="featured-visual">
-        <ProjectPreview project={project} large />
+        {project.logo && !project.image ? (
+          <a
+            className="featured-logo"
+            href={project.link || undefined}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.title} (opens the website in a new tab)`}
+          >
+            <img src={project.logo} alt={`${project.title} logo`} />
+          </a>
+        ) : (
+          <ProjectPreview project={project} large />
+        )}
       </div>
       <div className="featured-copy">
         <span className="project-category">{project.category}</span>
@@ -81,22 +93,15 @@ export function ProjectCard({ project }) {
   );
 }
 
-// First project large, the rest in a grid. Pass "limit" to show fewer.
+// Work page: every project, alternating sides. Pass "limit" to show fewer.
 export default function ProjectShowcase({ limit }) {
   const list = limit ? projects.slice(0, limit) : projects;
   if (list.length === 0) return null;
-  const [first, ...rest] = list;
-
   return (
-    <div className="project-showcase">
-      <FeaturedProject project={first} />
-      {rest.length > 0 && (
-        <div className="project-grid">
-          {rest.map((project) => (
-            <ProjectCard project={project} key={project.title} />
-          ))}
-        </div>
-      )}
+    <div className="spotlights">
+      {list.map((project, index) => (
+        <Spotlight project={project} index={index} featuredLabel={false} key={project.title} />
+      ))}
     </div>
   );
 }
@@ -132,6 +137,85 @@ export function LogoWall() {
           <div key={project.title} className="logo-item reveal">{mark}</div>
         );
       })}
+    </div>
+  );
+}
+
+// Home page: featured projects (logo, description, highlights, link)
+function Spotlight({ project, index, featuredLabel = true }) {
+  return (
+    <article className={`spotlight reveal ${index % 2 ? "is-reversed" : ""}`}>
+      <a
+        className="spotlight-logo"
+        href={project.link || undefined}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${project.title} (opens the website in a new tab)`}
+      >
+        {project.logo ? (
+          <img src={project.logo} alt={`${project.title} logo`} />
+        ) : (
+          <span className="logo-wordmark">{project.title}</span>
+        )}
+      </a>
+      <div className="spotlight-copy">
+        <span className="project-category">{featuredLabel ? `Featured project · ${project.category}` : project.category}</span>
+        <h3>{project.title}</h3>
+        <p>{project.text}</p>
+        {project.highlights && (
+          <ul className="spotlight-tags">
+            {project.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
+        {project.link && (
+          <a href={project.link} className="btn btn-navy spotlight-btn" target="_blank" rel="noopener noreferrer">
+            Visit website <Icon name="arrow" size={16} />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export function ProjectSpotlight() {
+  if (projects.length === 0) return null;
+  return (
+    <div className="spotlights">
+      {projects.map((project, index) => (
+        <Spotlight project={project} index={index} key={project.title} />
+      ))}
+    </div>
+  );
+}
+
+// Home page: compact row of project logos (details live on the Work page)
+export function ProjectLogos() {
+  if (projects.length === 0) return null;
+  return (
+    <div className="project-logos">
+      {projects.map((project) => (
+        <a
+          key={project.title}
+          className="project-logo reveal"
+          href={project.link || undefined}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.title} (opens the website in a new tab)`}
+        >
+          <span className="project-logo-mark">
+            {project.logo ? (
+              <img src={project.logo} alt={`${project.title} logo`} />
+            ) : (
+              <span className="logo-wordmark">{project.title}</span>
+            )}
+          </span>
+          <span className="project-logo-meta">
+            {project.category} <Icon name="arrow" size={13} />
+          </span>
+        </a>
+      ))}
     </div>
   );
 }

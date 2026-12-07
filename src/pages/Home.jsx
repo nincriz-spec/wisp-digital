@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import { about, projects } from "../data.js";
 import Hero from "../components/Hero.jsx";
 import Icon from "../components/Icon.jsx";
-import { LogoWall } from "../components/Projects.jsx";
-import { CtaBand, ProcessSteps, SectionHead, ServiceCards } from "../components/Sections.jsx";
+import { ProjectLogos } from "../components/Projects.jsx";
+import { CtaBand, ProcessSteps, SectionHead, ServiceCards, TeamStrip } from "../components/Sections.jsx";
 
 export default function Home() {
   return (
@@ -21,14 +21,12 @@ export default function Home() {
         <section className="section section-cream">
           <div className="container">
             <div className="section-head-row">
-              <SectionHead eyebrow="Our work" title="Brands we've" highlight="helped rise.">
-                <p className="section-lead">Click a logo to visit the website.</p>
-              </SectionHead>
+              <SectionHead eyebrow="Our work" title="Brands we've" highlight="helped rise." />
               <Link to="/work" className="text-link section-head-link reveal">
-                See project details <Icon name="arrow" size={14} />
+                See all work <Icon name="arrow" size={14} />
               </Link>
             </div>
-            <LogoWall />
+            <ProjectLogos />
           </div>
         </section>
       )}
@@ -44,9 +42,7 @@ export default function Home() {
           <div className="intro-copy reveal">
             <p>{about.story[0]}</p>
             <p>{about.story[2]}</p>
-            <Link to="/about" className="text-link">
-              Meet the team <Icon name="arrow" size={14} />
-            </Link>
+            <TeamStrip />
           </div>
         </div>
       </section>
