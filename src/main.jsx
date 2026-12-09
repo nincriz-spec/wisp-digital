@@ -6,6 +6,8 @@ import "./index.css";
 import "./bold.css";
 import "./twist.css";
 import "./polish.css";
+import "./offer.css";
+import "./theme.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

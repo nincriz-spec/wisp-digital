@@ -98,9 +98,38 @@ export default function ProjectShowcase({ limit }) {
   const list = limit ? projects.slice(0, limit) : projects;
   if (list.length === 0) return null;
   return (
-    <div className="spotlights">
-      {list.map((project, index) => (
-        <Spotlight project={project} index={index} featuredLabel={false} key={project.title} />
+    <div className="work-grid">
+      {list.map((project) => (
+        <article className="work-item reveal" key={project.title}>
+          <a
+            className="work-logo"
+            href={project.link || undefined}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.title} (opens the website in a new tab)`}
+          >
+            {project.logo ? (
+              <img src={project.logo} alt={`${project.title} logo`} />
+            ) : (
+              <span className="logo-wordmark">{project.title}</span>
+            )}
+          </a>
+          <span className="project-category">{project.category}</span>
+          <h3>{project.title}</h3>
+          <p>{project.text}</p>
+          {project.highlights && (
+            <ul className="spotlight-tags">
+              {project.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          )}
+          {project.link && (
+            <a href={project.link} className="text-link" target="_blank" rel="noopener noreferrer">
+              Visit website <Icon name="arrow" size={14} />
+            </a>
+          )}
+        </article>
       ))}
     </div>
   );

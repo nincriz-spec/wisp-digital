@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { services } from "../data.js";
 import Icon from "../components/Icon.jsx";
 import { CtaBand, PageHero, ProcessSteps, SectionHead } from "../components/Sections.jsx";
+import { StarterPackages } from "./Packages.jsx";
 
 export default function Services() {
   return (
@@ -12,6 +13,8 @@ export default function Services() {
         highlight="in one team."
         text="Websites, software systems, ads, marketing and content — designed, built and grown by one team, so everything feels like one brand."
       />
+
+      <StarterPackages />
 
       {/* Jump links */}
       <div className="container">

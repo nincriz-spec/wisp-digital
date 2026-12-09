@@ -1,0 +1,257 @@
+/* ==========================================================
+   Wisp Digital — site-wide colours from the offer poster
+   (loaded last). Bluer navy + brighter gold everywhere.
+   ========================================================== */
+:root {
+  --navy: #0B1A33;
+  --bg: #0B1A33;
+  --bg-2: #0F2240;
+  --card: #13284A;
+  --navy-2: #0F2240;
+  --navy-3: #1A3560;
+  --sand: #F0C058;
+  --sand-2: #D9A23A;
+  --gold-2: #F0C058;
+  --gold-soft: #F6D57E;
+  --gold-grad: linear-gradient(135deg, #F6D57E 0%, #EDBB4E 55%, #D9A23A 100%);
+  --gold-metal: linear-gradient(100deg, #F8DE94 0%, #F0C058 45%, #D9A23A 75%, #F6D57E 100%);
+  --text-soft: #C9D3E2;
+  --card-line: rgba(240, 192, 88, 0.22);
+}
+
+body { background: var(--bg); }
+
+/* Header */
+.top-bar { background: #081429; border-bottom-color: rgba(240, 192, 88, 0.2); }
+.site-header { background: rgba(11, 26, 51, 0.94); border-bottom-color: rgba(240, 192, 88, 0.18); }
+.nav-cta { border-color: rgba(240, 192, 88, 0.6); }
+
+/* Hero: same blue glow + dot pattern as the poster */
+.hero {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(60, 100, 170, 0.35), transparent 40%),
+    radial-gradient(circle at 85% 60%, rgba(40, 80, 150, 0.3), transparent 45%),
+    linear-gradient(180deg, #11264A 0%, #0B1A33 100%);
+}
+.hero-sky::before {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+  mask-image: linear-gradient(180deg, #000, transparent 85%);
+}
+.pop { color: var(--sand); }
+.hero-badge { border-color: rgba(240, 192, 88, 0.4); }
+.hero-visual.hv2 {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(240, 192, 88, 0.16), transparent 42%),
+    linear-gradient(160deg, #18335E 0%, #122A4E 55%, #0D2041 100%);
+  border-color: rgba(240, 192, 88, 0.35);
+}
+.hv2-grid {
+  background-image:
+    linear-gradient(rgba(240, 192, 88, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 192, 88, 0.07) 1px, transparent 1px);
+}
+.hv2-ring { border-color: rgba(240, 192, 88, 0.22); }
+.hv2-glow { background: radial-gradient(circle, rgba(240, 192, 88, 0.35), transparent 65%); }
+.quote-bar, .feature-strip { background: #13284A; border-color: rgba(240, 192, 88, 0.22); }
+
+/* Ribbon */
+.ribbon { background: #081429; border-color: rgba(240, 192, 88, 0.45); }
+
+/* Sections */
+.section, .section:not(.section-cream) { background: var(--bg); }
+.section-cream { background: var(--bg-2) !important; }
+.page-hero {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(60, 100, 170, 0.35), transparent 40%),
+    radial-gradient(circle at 88% 0%, rgba(240, 192, 88, 0.12), transparent 40%),
+    linear-gradient(180deg, #11264A 0%, #0B1A33 100%);
+  border-bottom-color: rgba(240, 192, 88, 0.3);
+}
+
+/* Cards */
+.service-card, .member, .value-card, .how-card, .package, .mv-card, .faq-item, .contact-card,
+.project-card, .service-detail-card, .coming-soon, .contact-form {
+  background: linear-gradient(160deg, #13284A 0%, #0E1F3B 100%);
+  border-color: rgba(240, 192, 88, 0.22);
+}
+.service-icon, .feature-icon, .quick-icon, .quote-icon {
+  background: rgba(240, 192, 88, 0.1);
+  border-color: rgba(240, 192, 88, 0.4);
+  color: var(--sand);
+}
+
+/* How we work */
+.section-cream:has(.steps) {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(240, 192, 88, 0.08), transparent 38%),
+    radial-gradient(circle at 90% 100%, rgba(60, 100, 170, 0.25), transparent 40%),
+    #0F2240 !important;
+  border-color: rgba(240, 192, 88, 0.16);
+}
+.section-cream:has(.steps) .step {
+  background: linear-gradient(160deg, #18335E 0%, #122A4E 100%);
+  border-color: rgba(240, 192, 88, 0.25);
+}
+.step-num { -webkit-text-stroke-color: var(--sand) !important; }
+
+/* Our work band */
+.section-cream:has(.project-logos) {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(240, 192, 88, 0.08), transparent 40%),
+    linear-gradient(135deg, #0D1F3D 0%, #0A1830 100%) !important;
+  border-color: rgba(240, 192, 88, 0.35);
+}
+.project-logos, .project-logo + .project-logo, .work-grid, .work-item, .work-item + .work-item { border-color: rgba(240, 192, 88, 0.25); }
+.project-logo-mark img, .work-logo img, .spotlight-logo img, .featured-logo img {
+  filter: brightness(0) invert(0.82) sepia(0.9) saturate(2.4) hue-rotate(-8deg);
+}
+
+/* Featured package & vision card */
+.package.is-featured, .mv-card-dark,
+.section:not(.section-cream) .package.is-featured,
+.section:not(.section-cream) .mv-card-dark { background: var(--gold-grad) !important; border-color: transparent !important; }
+.package.is-featured *, .mv-card-dark .mv-text, .mv-card-dark .eyebrow { color: var(--navy) !important; }
+.package.is-featured .btn-gold, .package.is-featured .btn-navy { background: var(--navy) !important; color: var(--sand) !important; }
+.package.is-featured .check { background: rgba(11, 26, 51, 0.12) !important; color: var(--navy) !important; }
+
+/* CTA band: gold like the poster's bottom bar */
+.cta-band {
+  background: var(--gold-grad);
+  border: none;
+  color: #2B2A1F;
+  box-shadow: 0 30px 60px rgba(240, 192, 88, 0.18);
+}
+.cta-band::before { opacity: 0.18; filter: brightness(0.2); }
+.cta-band h2 { color: var(--navy); }
+.cta-band .gold-light { color: var(--navy); font-style: italic; }
+.cta-band p { color: #2B2A1F; }
+.cta-band .btn-gold { background: var(--navy); color: var(--sand); }
+.cta-band .btn-gold:hover { background: #142B52; }
+.cta-band .btn-ghost-light { color: var(--navy); border-color: rgba(11, 26, 51, 0.45); }
+.cta-band .btn-ghost-light:hover { background: var(--navy); color: var(--sand); border-color: var(--navy); }
+
+/* Footer & chat */
+.site-footer { background: #081429; border-top-color: var(--sand); }
+.chat-button { background: var(--gold-grad); }
+
+/* ==========================================================
+   Livelier, poster-style look across the site
+   ========================================================== */
+
+/* Bold geometric headings like the poster */
+h1, h2, .hero-title, .page-title, .section-head h2, .cta-band h2, .process-cta-title {
+  font-family: "Montserrat", var(--sans);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+h2, .section-head h2 { font-size: clamp(34px, 4.4vw, 58px); }
+.hero-title { font-size: clamp(42px, 5.4vw, 78px); font-weight: 800; }
+.page-title { font-size: clamp(40px, 5.2vw, 72px); }
+.gold, .pop, .gold-light, .hero-title .gold, .page-title .gold {
+  font-style: normal;
+  color: var(--sand) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor;
+}
+.service-card h3, .member h3, .value-card h3, .step h3, .work-item h3, .spotlight-copy h3,
+.package h3, .how-card h3, .service-detail h2 {
+  font-family: "Montserrat", var(--sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.service-card h3, .value-card h3, .step h3 { font-size: 21px; }
+.service-detail h2 { font-size: clamp(30px, 3.4vw, 44px); }
+.eyebrow, .hero-badge, .project-category, .includes-title, .package-name {
+  font-family: "Montserrat", var(--sans);
+  font-weight: 800;
+}
+.btn { font-family: "Montserrat", var(--sans); font-weight: 700; letter-spacing: 0; }
+
+/* Hero badge: gold pill like "Founding client rates" */
+.hero-badge {
+  background: var(--gold-grad);
+  border: none;
+  color: var(--navy);
+  box-shadow: 0 10px 26px rgba(240, 192, 88, 0.25);
+}
+.hero-badge .pulse-dot, .hero-badge .pulse-dot::after { background: var(--navy); }
+
+/* Dotted pattern + soft diagonal light on every section */
+.section { position: relative; overflow: hidden; }
+.section > .container { position: relative; z-index: 1; }
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 60%);
+  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 60%);
+  pointer-events: none;
+}
+.page-hero::after, .hero::after {
+  content: "";
+  position: absolute;
+  right: -8%;
+  top: -30%;
+  width: 40%;
+  height: 170%;
+  transform: rotate(28deg);
+  background: linear-gradient(90deg, transparent, rgba(240, 192, 88, 0.07) 35%, rgba(240, 192, 88, 0.11) 50%, transparent 70%);
+  pointer-events: none;
+}
+.hero { position: relative; }
+
+/* Ribbon: bold uppercase like the poster */
+.ribbon-item { font-family: "Montserrat", var(--sans); font-style: normal; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(18px, 1.8vw, 24px); }
+.ribbon-item:nth-child(even) { -webkit-text-stroke-width: 1.2px; }
+
+/* Step numbers & avatars */
+.section-cream:has(.steps) .step-num { font-family: "Montserrat", var(--sans); font-style: normal; font-weight: 900; font-size: 46px; }
+.member-avatar, .team-strip-avatar, .profile-avatar { font-family: "Montserrat", var(--sans); font-style: normal; font-weight: 800; }
+.value-num, .service-number { font-family: "Montserrat", var(--sans); font-style: normal; font-weight: 800; }
+
+/* Gold check circles in lists (like the poster checklist) */
+.check, .section:not(.section-cream) .check {
+  background: var(--gold-grad) !important;
+  color: var(--navy) !important;
+  border-radius: 50%;
+}
+
+/* Livelier hover on cards */
+.service-card, .member, .value-card, .step, .package, .how-card {
+  transition: transform 0.4s var(--ease), border-color 0.4s, box-shadow 0.4s;
+}
+.service-card:hover, .member:hover, .value-card:hover, .package:hover, .how-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(240, 192, 88, 0.55);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Top bar tagline in Montserrat for consistency */
+.top-bar-tagline { font-family: "Montserrat", var(--sans); font-style: normal; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; }
+
+/* fixes */
+.page-hero, .offer-page, .of-hero { position: relative; overflow: hidden; }
+html, body { overflow-x: hidden; }
+.cta-band .gold, .cta-band .gold-light { color: var(--navy) !important; }
+.hv2-big { font-family: "Montserrat", var(--sans); font-weight: 900 !important; letter-spacing: -0.03em; }
+
+/* Remaining serif text -> poster-style sans */
+.story-text p, .mv-text {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+}
+.footer-tagline, .site-footer .tagline, .footer-brand em, .footer-brand p:first-of-type {
+  font-family: "Montserrat", var(--sans);
+  font-style: normal;
+  font-weight: 700;
+}
+.profile-name, .spotlight-copy h3, .of-card-name { font-family: "Montserrat", var(--sans); }
+.package.is-featured .check { background: var(--navy) !important; color: var(--sand) !important; }

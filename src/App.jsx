@@ -10,6 +10,7 @@ import ServicePackages from "./pages/ServicePackages.jsx";
 import About from "./pages/About.jsx";
 import Work from "./pages/Work.jsx";
 import Contact from "./pages/Contact.jsx";
+import Packages from "./pages/Packages.jsx";
 import Privacy from "./pages/Privacy.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="/services/:serviceId" element={<ServicePackages />} />
           <Route path="/about" element={<About />} />
           <Route path="/work" element={<Work />} />
+          <Route path="/packages" element={<Packages />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />

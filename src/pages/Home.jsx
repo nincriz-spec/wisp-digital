@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { about, projects } from "../data.js";
 import Hero from "../components/Hero.jsx";
+import { OfferStrip } from "./Packages.jsx";
 import Icon from "../components/Icon.jsx";
 import { ProjectLogos } from "../components/Projects.jsx";
 import { CtaBand, ProcessSteps, SectionHead, ServiceCards, TeamStrip } from "../components/Sections.jsx";
@@ -15,6 +16,7 @@ export default function Home() {
           <SectionHead eyebrow="What we do" title="Everything your brand needs," highlight="in one team." />
           <ServiceCards />
         </div>
+        <OfferStrip />
       </section>
 
       {projects.length > 0 && (
