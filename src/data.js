@@ -4,7 +4,7 @@
 export const company = {
   name: "Wisp Digital",
   tagline: "Effortlessly elevated.",
-  email: "admin@wispdigital.com",
+  email: "admin@thewispdigital.com",
   phone: "+63 966 549 4202",
   // Your WhatsApp number in international format, digits only (e.g. "15551234567").
   // Leave empty and the chat button opens the Contact page instead.
