@@ -5,7 +5,7 @@ import Icon from "./Icon.jsx";
 
 // Paste your Formspree endpoint here to receive messages by email,
 // e.g. "https://formspree.io/f/abcdwxyz". Leave empty for demo mode.
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formspree.io/f/myejweaa";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SERVICES = quoteOptions.service;
