@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { about, projects } from "../data.js";
 import Hero from "../components/Hero.jsx";
-import { OfferStrip } from "./Packages.jsx";
+import { OfferStrip, StarterPackages } from "./Packages.jsx";
 import Icon from "../components/Icon.jsx";
 import { ProjectLogos } from "../components/Projects.jsx";
-import { CtaBand, ProcessSteps, SectionHead, ServiceCards, TeamStrip } from "../components/Sections.jsx";
+import { CtaBand, ProcessSteps, SectionHead, ServiceCards, TeamGrid } from "../components/Sections.jsx";
 
 export default function Home() {
   return (
@@ -44,8 +44,16 @@ export default function Home() {
           <div className="intro-copy reveal">
             <p>{about.story[0]}</p>
             <p>{about.story[2]}</p>
-            <TeamStrip />
           </div>
+        </div>
+      </section>
+
+      <section className="section section-cream" id="team">
+        <div className="container">
+          <SectionHead eyebrow="Meet the team" title="The people" highlight="behind Wisp." center>
+            <p className="section-lead">A small, founder-led team of a developer, a designer and marketers. Tap a card to meet us.</p>
+          </SectionHead>
+          <TeamGrid />
         </div>
       </section>
 
@@ -55,6 +63,8 @@ export default function Home() {
           <ProcessSteps />
         </div>
       </section>
+
+      <StarterPackages />
 
       <CtaBand />
     </>

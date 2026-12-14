@@ -159,7 +159,7 @@ export function TeamGrid() {
         {team.map((member) => (
           <button
             type="button"
-            className="member reveal"
+            className={`member reveal ${member.photo ? "has-photo" : ""}`}
             key={member.name}
             onClick={() => setSelected(member)}
             aria-haspopup="dialog"

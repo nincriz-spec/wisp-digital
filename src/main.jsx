@@ -8,6 +8,9 @@ import "./twist.css";
 import "./polish.css";
 import "./offer.css";
 import "./theme.css";
+import "./nav.css";
+import "./about.css";
+import "./hero.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

@@ -48,7 +48,7 @@ function PhoneAd() {
         </span>
         <span>
           <small>New message</small>
-          Saw your ad! Are you open this Saturday?
+          Is this Saturday still available?
         </span>
       </div>
       <div className="of-bubble of-bubble-2">
@@ -57,7 +57,7 @@ function PhoneAd() {
         </span>
         <span>
           <small>WhatsApp</small>
-          Hi! I'd like to book. How do I reserve?
+          Hi! How much is it per night?
         </span>
       </div>
     </div>
@@ -90,7 +90,7 @@ function PriceCard({ pkg }) {
 export function OfferStrip() {
   return (
     <div className="container">
-      <Link to="/services#packages" className="of-strip reveal">
+      <Link to="/#packages" className="of-strip reveal">
         <span className="of-strip-badge">{offer.badge}</span>
         <span className="of-strip-text">
           Starter packages for local businesses — <strong>special rates for our first 5 clients.</strong>
@@ -103,7 +103,7 @@ export function OfferStrip() {
   );
 }
 
-// Starter packages section (shown on the Services page)
+// Starter packages section (shown at the bottom of the home page)
 export function StarterPackages() {
   return (
     <div className="offer-page" id="packages">
@@ -157,7 +157,7 @@ export function StarterPackages() {
   );
 }
 
-// Old /packages address now opens the Services page at the packages
+// Old /packages address now opens the home page at the packages
 export default function Packages() {
-  return <Navigate to="/services#packages" replace />;
+  return <Navigate to="/#packages" replace />;
 }

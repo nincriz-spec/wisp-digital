@@ -127,93 +127,65 @@ export function Ribbon() {
 }
 
 export default function Hero() {
+  const checks = ["Written quote before we start", "You approve every design", "Clients in the Philippines & abroad"];
   return (
-    <section className="hero">
-      <div className="hero-sky" aria-hidden="true">
-        <Sparkle className="sp sp-1" />
-        <Sparkle className="sp sp-2" />
-      </div>
+    <section className="hero hero-v3">
+      <span className="hero-beam hero-beam-1" aria-hidden="true"></span>
+      <span className="hero-beam hero-beam-2" aria-hidden="true"></span>
 
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="hero-badge reveal">
-            <span className="pulse-dot"></span> Websites · Software · Marketing
-          </p>
+          <p className="hero-badge reveal">Websites · Social media · Ads · Content</p>
 
           <h1 className="hero-title reveal">
-            Websites That <span className="pop pop-sun">Impress.</span>
-            <br />
-            Brands That <span className="pop pop-sky">Rise.</span>
+            Websites That Impress. <span className="hero-gold">Brands That Rise.</span>
           </h1>
 
           <p className="hero-lead reveal">
-            Websites, custom software systems, ads and social media — crafted by one
-            creative tech team for businesses that want to stand out.
+            One creative team for your website, social media, ads and content, with clear prices and no surprises.
           </p>
 
           <div className="hero-actions reveal">
-            <Link to="/contact" className="btn btn-navy">
-              Start a project <Icon name="chevron" size={16} />
+            <Link to="/contact" className="btn hero-btn-gold">
+              Get a Free Quote <Icon name="arrow" size={18} />
             </Link>
-            <Link to="/services" className="btn btn-outline">
-              Explore services <Icon name="chevron" size={16} />
+            <Link to="/work" className="btn hero-btn-line">
+              See Our Work
             </Link>
           </div>
+
+          <ul className="hero-checks reveal">
+            {checks.map((item) => (
+              <li key={item}>
+                <span className="hero-check" aria-hidden="true"><Icon name="check" size={13} /></span>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="hero-visual hv2 reveal" aria-hidden="true">
-          <span className="hv2-grid"></span>
-          <span className="hv2-ring hv2-ring-1"></span>
-          <span className="hv2-ring hv2-ring-2"></span>
-          <span className="hv2-ring hv2-ring-3"></span>
-          <span className="hv2-glow"></span>
-          <svg className="hv2-wisp" viewBox="0 0 300 200">
-            <defs>
-              <linearGradient id="wispGold" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#F3E2B8" stopOpacity="0" />
-                <stop offset="0.35" stopColor="#F0D9A4" />
-                <stop offset="0.7" stopColor="#DDB872" />
-                <stop offset="1" stopColor="#C79D55" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path className="w1" d="M10 120 C 60 60, 110 160, 160 100 S 250 50, 290 90" />
-            <path className="w2" d="M20 140 C 80 95, 120 175, 175 125 S 255 85, 285 115" />
-            <path className="w3" d="M35 98 C 85 45, 135 130, 180 80 S 245 40, 275 62" />
-            <circle className="wisp-dot" cx="160" cy="100" r="4" />
-          </svg>
-
-          <div className="hv2-card hv2-card-site">
-            <div className="hv2-browser"><i></i><i></i><i></i><span>yourbrand.com</span></div>
-            <div className="hv2-card-row">
-              <span className="hv2-dot"><Icon name="check" size={13} /></span>
-              <span>
-                <strong>Website launched</strong>
-                <small>Fast · Mobile-ready · SEO</small>
-              </span>
-            </div>
-          </div>
-
-          <div className="hv2-card hv2-card-stats">
-            <small>Leads this month</small>
-            <strong className="hv2-big">+128%</strong>
-            <svg className="hv2-spark" viewBox="0 0 120 36" preserveAspectRatio="none">
-              <path d="M0 30 C 15 28, 22 24, 34 25 S 55 14, 68 16 S 92 6, 120 3" />
-            </svg>
-          </div>
-
-          <div className="hv2-card hv2-card-sys">
-            <span className="hv2-dot"><Icon name="code" size={13} /></span>
+        <div className="hero-phones reveal">
+          <img
+            src="/brand/hero-phones.webp"
+            alt="Websites and pages we've built: iTravel, a Facebook page for Don Isabelo Cakes, and the Offbeatz online shop"
+            width="1200"
+            height="1005"
+          />
+          <div className="hero-note hero-note-inquiry" aria-hidden="true">
+            <span className="hero-note-icon is-blue"><Icon name="chat" size={18} /></span>
             <span>
-              <strong>Business system</strong>
-              <span className="hv2-chips"><em>Bookings</em><em>Records</em><em>Staff</em></span>
+              <strong>New inquiry</strong>
+              <small>Just now</small>
+            </span>
+          </div>
+          <div className="hero-note hero-note-launch" aria-hidden="true">
+            <span className="hero-note-icon is-green"><Icon name="check" size={18} /></span>
+            <span>
+              <strong>Website launched</strong>
+              <small>Fast · Mobile-ready</small>
             </span>
           </div>
         </div>
-      </div>
-
-      <div className="container">
-        <QuoteBar />
-
       </div>
 
       <Ribbon />

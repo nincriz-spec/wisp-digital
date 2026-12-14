@@ -1,0 +1,88 @@
+/* ==========================================================
+   Wisp Digital — hero (phones mockup version)
+   ========================================================== */
+.hero-v3 {
+  position: relative; overflow: hidden;
+  padding: clamp(48px, 6vw, 84px) 0 0;
+  background:
+    radial-gradient(circle at 70% 40%, rgba(60, 100, 170, 0.32), transparent 50%),
+    linear-gradient(180deg, #10264A 0%, #0B1A33 100%);
+}
+.hero-v3::after { display: none; }
+.hero-v3 .hero-sky, .hero-v3 .sp { display: none; }
+.hero-beam {
+  position: absolute; top: -30%; height: 170%; pointer-events: none;
+  transform: rotate(32deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.045) 40%, rgba(255, 255, 255, 0.07) 50%, transparent 70%);
+}
+.hero-beam-1 { left: 48%; width: 22%; }
+.hero-beam-2 { left: 70%; width: 14%; opacity: 0.7; }
+.hero-v3 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.hero-v3 .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+
+.hero-v3 .hero-badge {
+  padding: 10px 22px; border-radius: 999px; border: none;
+  background: var(--gold-grad); color: var(--navy); box-shadow: 0 10px 26px rgba(240, 192, 88, 0.25);
+  font-family: "Montserrat", var(--sans); font-size: clamp(11px, 1vw, 13px); font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
+}
+.hero-v3 .hero-title {
+  font-family: "Montserrat", var(--sans); font-weight: 900; text-transform: none;
+  font-size: clamp(42px, 5.4vw, 80px); line-height: 1.02; letter-spacing: -0.035em; color: var(--white);
+}
+.hero-gold { color: var(--sand); }
+.hero-v3 .hero-lead { max-width: 560px; font-size: clamp(16px, 1.45vw, 20px); line-height: 1.6; color: #DCE4EF; }
+
+.hero-v3 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-btn-gold, .hero-btn-line {
+  min-height: 58px; padding: 0 30px; border-radius: 999px;
+  font-family: "Montserrat", var(--sans); font-size: 17px; font-weight: 800;
+}
+.hero-btn-gold { background: var(--gold-grad); color: var(--navy); box-shadow: 0 14px 30px rgba(240, 192, 88, 0.28); }
+.hero-btn-gold:hover { filter: brightness(1.06); }
+.hero-btn-line { background: transparent; color: var(--white); border: 1.5px solid rgba(255, 255, 255, 0.75); }
+.hero-btn-line:hover { background: var(--white); color: var(--navy); }
+
+.hero-checks { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.hero-checks li { display: flex; align-items: center; gap: 12px; font-size: clamp(15px, 1.25vw, 17px); color: #E6ECF5; }
+.hero-check { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--gold-grad); color: var(--navy); }
+
+/* Phones + floating notes */
+.hero-phones { position: relative; margin-right: clamp(-60px, -3vw, 0px); }
+.hero-phones img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.35)); }
+.hero-note {
+  position: absolute; z-index: 2;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 22px 12px 12px; border-radius: 20px;
+  background: var(--white); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+.hero-note strong { display: block; font-family: "Montserrat", var(--sans); font-size: 16px; font-weight: 800; color: #0F1B2D; }
+.hero-note small { display: block; font-size: 13.5px; color: #6B7586; }
+.hero-note-icon { width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); }
+.hero-note-icon.is-blue { background: #1877F2; }
+.hero-note-icon.is-green { background: #22C55E; }
+.hero-note-inquiry { top: 2%; right: -2%; animation: bob 5s ease-in-out infinite; }
+.hero-note-launch { bottom: 8%; left: -4%; animation: bob 5.5s ease-in-out infinite 1.2s; }
+
+.hero-v3 .ribbon { margin-top: clamp(48px, 6vw, 80px); }
+
+@media (max-width: 1080px) {
+  .hero-v3 .hero-grid { grid-template-columns: 1fr; }
+  .hero-phones { margin: 0 auto; max-width: 620px; }
+}
+@media (max-width: 760px) {
+  .hero-v3 .hero-badge { letter-spacing: 0.12em; padding: 9px 16px; }
+  .hero-btn-gold, .hero-btn-line { min-height: 52px; font-size: 15.5px; padding: 0 22px; }
+  .hero-note { padding: 8px 14px 8px 8px; gap: 10px; border-radius: 16px; }
+  .hero-note strong { font-size: 13.5px; }
+  .hero-note small { font-size: 12px; }
+  .hero-note-icon { width: 32px; height: 32px; }
+  .hero-note-inquiry { top: -4%; right: 0; }
+  .hero-note-launch { bottom: 2%; left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-note { animation: none; } }
+@media (min-width: 1081px) {
+  .hero-v3 .hero-grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); }
+  .hero-phones { margin-right: -70px; transform: scale(1.08); transform-origin: left center; }
+  .hero-v3 .hero-title { font-size: clamp(42px, 4.9vw, 76px); }
+}

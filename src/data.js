@@ -425,6 +425,7 @@ export const values = [
 export const team = [
   {
     name: "Crizel",
+    photo: "/team/crizel.jpg",
     role: "Founder · Lead Developer",
     bio: "Crizel founded Wisp Digital and builds every website and software system the team delivers — turning ideas into fast, reliable and beautiful digital products.",
     skills: ["Web development", "Software systems", "React", "Project leadership"],
@@ -432,6 +433,7 @@ export const team = [
   },
   {
     name: "Loraine",
+    photo: "/team/loraine.jpg",
     role: "Co-Founder · Graphic & Visual Designer",
     bio: "Loraine co-founded Wisp Digital and leads its visual side — from brand visuals to ad creatives — making sure everything the team creates looks polished and on-brand.",
     skills: ["Graphic design", "Brand visuals", "Ad creatives", "Social media graphics"],
@@ -439,6 +441,7 @@ export const team = [
   },
   {
     name: "Rex",
+    photo: "/team/rex.jpg",
     role: "Social Media Specialist",
     bio: "Rex manages social media for Wisp Digital and its clients, creating the posts, reels and vlogs that help brands grow their audience.",
     skills: ["Social media", "Content creation", "Reels and vlogs"],
@@ -446,6 +449,7 @@ export const team = [
   },
   {
     name: "Genievive",
+    photo: "/team/genievive.jpg",
     role: "Marketing Executive",
     bio: "Genievive plans and runs marketing campaigns and works closely with clients, turning attention into real customers.",
     skills: ["Marketing campaigns", "Client communication", "Sales support"],

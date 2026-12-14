@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { company, navLinks } from "../data.js";
+import { company, navLinks, services } from "../data.js";
 import Icon from "./Icon.jsx";
 
 export function Logo({ light = false }) {
@@ -24,6 +24,7 @@ export function Logo({ light = false }) {
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [dropOpen, setDropOpen] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -34,7 +35,10 @@ export default function Header() {
   }, []);
 
   // Close the mobile menu whenever the page changes
-  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    setMenuOpen(false);
+    setDropOpen(false);
+  }, [pathname]);
 
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
@@ -59,24 +63,57 @@ export default function Header() {
         </Link>
 
         <div className={`nav-links ${menuOpen ? "open" : ""}`} id="nav-links">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === "/"}
-              className={({ isActive }) => `nav-link ${isActive ? "is-active" : ""}`}
-            >
-              {link.label}
-            </NavLink>
-          ))}
+          {navLinks.map((link) =>
+            link.to === "/services" ? (
+              <div className={`nav-drop ${dropOpen ? "is-open" : ""}`} key={link.to}>
+                <NavLink
+                  to={link.to}
+                  className={({ isActive }) => `nav-link nav-drop-trigger ${isActive ? "is-active" : ""}`}
+                  aria-haspopup="true"
+                  aria-expanded={dropOpen}
+                >
+                  {link.label}
+                </NavLink>
+                <button
+                  type="button"
+                  className="nav-drop-toggle"
+                  aria-label="Show services"
+                  aria-expanded={dropOpen}
+                  onClick={() => setDropOpen((open) => !open)}
+                >
+                  <Icon name="chevron" size={14} />
+                </button>
+                <div className="nav-drop-menu">
+                  {services.map((service) => (
+                    <NavLink key={service.id} to={`/services/${service.id}`} className="nav-drop-item">
+                      <span className="nav-drop-icon"><Icon name={service.icon} size={16} /></span>
+                      <span>{service.title}</span>
+                    </NavLink>
+                  ))}
+                  <Link to="/services" className="nav-drop-all">
+                    All services <Icon name="arrow" size={13} />
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.to === "/"}
+                className={({ isActive }) => `nav-link ${isActive ? "is-active" : ""}`}
+              >
+                {link.label}
+              </NavLink>
+            )
+          )}
           <Link to="/contact" className="btn btn-navy nav-cta-mobile">
-            Get a Quote
+            Get a Free Quote
           </Link>
         </div>
 
         <div className="nav-right">
           <Link to="/contact" className="btn btn-navy btn-icon-end nav-cta">
-            Get a Quote
+            Get a Free Quote
             <span className="btn-icon-box"><Icon name="arrow" size={16} /></span>
           </Link>
           <button
