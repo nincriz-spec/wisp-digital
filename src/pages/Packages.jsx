@@ -13,7 +13,7 @@ function CheckCircle() {
   );
 }
 
-function PhoneAd() {
+export function PhoneAd() {
   return (
     <div className="of-phone-wrap" aria-hidden="true">
       <div className="of-phone">
@@ -104,9 +104,10 @@ export function OfferStrip() {
 }
 
 // Starter packages section (shown at the bottom of the home page)
-export function StarterPackages() {
+export function StarterPackages({ showIntro = true }) {
   return (
     <div className="offer-page" id="packages">
+      {showIntro && (
       <section className="of-hero">
         <span className="of-diagonal" aria-hidden="true"></span>
         <div className="container of-hero-grid">
@@ -135,8 +136,17 @@ export function StarterPackages() {
           <PhoneAd />
         </div>
       </section>
+      )}
 
       <section className="of-pricing">
+        {!showIntro && (
+          <div className="container of-pricing-head reveal">
+            <span className="of-badge">{offer.badge}</span>
+            <h2 className="of-pricing-title">
+              Starter packages for <span>local businesses.</span>
+            </h2>
+          </div>
+        )}
         <div className="container">
           <div className="of-cards">
             {starterPackages.map((pkg) => (

@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { features, heroImage, quickLinks, quoteOptions } from "../data.js";
 import Icon from "./Icon.jsx";
+import { offer } from "../offer.js";
+import { PhoneAd } from "../pages/Packages.jsx";
 
 // Small decorative pieces (hidden from screen readers)
 export function Sparkle({ className = "" }) {
@@ -126,65 +128,137 @@ export function Ribbon() {
   );
 }
 
+const SLIDE_COUNT = 2;
+const SLIDE_TIME = 8000; // milliseconds per slide
+
 export default function Hero() {
   const checks = ["Written quote before we start", "You approve every design", "Clients in the Philippines & abroad"];
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (paused || reduce) return undefined;
+    const timer = setTimeout(() => setSlide((s) => (s + 1) % SLIDE_COUNT), SLIDE_TIME);
+    return () => clearTimeout(timer);
+  }, [slide, paused]);
+
+  const go = (n) => setSlide((n + SLIDE_COUNT) % SLIDE_COUNT);
+
   return (
-    <section className="hero hero-v3">
+    <section
+      className="hero hero-v3"
+      aria-roledescription="carousel"
+      aria-label="Highlights"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <span className="hero-beam hero-beam-1" aria-hidden="true"></span>
       <span className="hero-beam hero-beam-2" aria-hidden="true"></span>
 
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <p className="hero-badge reveal">Websites · Social media · Ads · Content</p>
-
-          <h1 className="hero-title reveal">
-            Websites That Impress. <span className="hero-gold">Brands That Rise.</span>
-          </h1>
-
-          <p className="hero-lead reveal">
-            One creative team for your website, social media, ads and content, with clear prices and no surprises.
-          </p>
-
-          <div className="hero-actions reveal">
-            <Link to="/contact" className="btn hero-btn-gold">
-              Get a Free Quote <Icon name="arrow" size={18} />
-            </Link>
-            <Link to="/work" className="btn hero-btn-line">
-              See Our Work
-            </Link>
+      <div className="container hero-slides">
+        {/* Slide 1 */}
+        <div className={`hero-slide hero-grid ${slide === 0 ? "is-active" : ""}`} aria-hidden={slide !== 0} aria-roledescription="slide" aria-label="1 of 2">
+          <div className="hero-copy">
+            <p className="hero-badge">Websites · Social media · Ads · Content</p>
+            <h1 className="hero-title">
+              Websites That Impress. <span className="hero-gold">Brands That Rise.</span>
+            </h1>
+            <p className="hero-lead">
+              One creative team for your website, social media, ads and content, with clear prices and no surprises.
+            </p>
+            <div className="hero-actions">
+              <Link to="/contact" className="btn hero-btn-gold" tabIndex={slide === 0 ? 0 : -1}>
+                Get a Free Quote <Icon name="arrow" size={18} />
+              </Link>
+              <Link to="/work" className="btn hero-btn-line" tabIndex={slide === 0 ? 0 : -1}>
+                See Our Work
+              </Link>
+            </div>
+            <ul className="hero-checks">
+              {checks.map((item) => (
+                <li key={item}>
+                  <span className="hero-check" aria-hidden="true"><Icon name="check" size={13} /></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <ul className="hero-checks reveal">
-            {checks.map((item) => (
-              <li key={item}>
-                <span className="hero-check" aria-hidden="true"><Icon name="check" size={13} /></span>
-                {item}
-              </li>
-            ))}
-          </ul>
+          <div className="hero-phones">
+            <img
+              src="/brand/hero-phones.webp"
+              alt="Websites and pages we've built: iTravel, a Facebook page for Don Isabelo Cakes, and the Offbeatz online shop"
+              width="1200"
+              height="1005"
+            />
+            <div className="hero-note hero-note-inquiry" aria-hidden="true">
+              <span className="hero-note-icon is-blue"><Icon name="chat" size={18} /></span>
+              <span><strong>New inquiry</strong><small>Just now</small></span>
+            </div>
+            <div className="hero-note hero-note-launch" aria-hidden="true">
+              <span className="hero-note-icon is-green"><Icon name="check" size={18} /></span>
+              <span><strong>Website launched</strong><small>Fast · Mobile-ready</small></span>
+            </div>
+          </div>
         </div>
 
-        <div className="hero-phones reveal">
-          <img
-            src="/brand/hero-phones.webp"
-            alt="Websites and pages we've built: iTravel, a Facebook page for Don Isabelo Cakes, and the Offbeatz online shop"
-            width="1200"
-            height="1005"
-          />
-          <div className="hero-note hero-note-inquiry" aria-hidden="true">
-            <span className="hero-note-icon is-blue"><Icon name="chat" size={18} /></span>
-            <span>
-              <strong>New inquiry</strong>
-              <small>Just now</small>
-            </span>
+        {/* Slide 2: starter packages */}
+        <div className={`hero-slide hero-grid ${slide === 1 ? "is-active" : ""}`} aria-hidden={slide !== 1} aria-roledescription="slide" aria-label="2 of 2">
+          <div className="hero-copy">
+            <p className="hero-badge">{offer.badge}</p>
+            <h2 className="hero-title">
+              {offer.titleTop} <span className="hero-gold">{offer.titleGold}</span>
+            </h2>
+            <p className="hero-lead">
+              <strong>{offer.leadBold}</strong> {offer.lead}
+            </p>
+            <div className="hero-actions">
+              <Link to="/contact" className="btn hero-btn-gold" tabIndex={slide === 1 ? 0 : -1}>
+                Get a Free Quote <Icon name="arrow" size={18} />
+              </Link>
+              <Link to="/#packages" className="btn hero-btn-line" tabIndex={slide === 1 ? 0 : -1}>
+                See Packages
+              </Link>
+            </div>
+            <ul className="hero-checks">
+              {offer.checklist.map((item) => (
+                <li key={item}>
+                  <span className="hero-check" aria-hidden="true"><Icon name="check" size={13} /></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="hero-note hero-note-launch" aria-hidden="true">
-            <span className="hero-note-icon is-green"><Icon name="check" size={18} /></span>
-            <span>
-              <strong>Website launched</strong>
-              <small>Fast · Mobile-ready</small>
-            </span>
+          <div className="hero-offer-visual">
+            <PhoneAd />
           </div>
+        </div>
+
+        {/* Controls */}
+        <div className="hero-controls">
+          <button type="button" className="hero-arrow" aria-label="Previous slide" onClick={() => go(slide - 1)}>
+            <Icon name="chevron" size={18} />
+          </button>
+          <div className="hero-dots">
+            {Array.from({ length: SLIDE_COUNT }, (_, i) => (
+              <button
+                key={i}
+                type="button"
+                className={`hero-dot ${slide === i ? "is-active" : ""}`}
+                aria-label={`Go to slide ${i + 1}`}
+                aria-current={slide === i}
+                onClick={() => go(i)}
+              >
+                {slide === i && !paused && <span className="hero-dot-fill" key={slide} style={{ animationDuration: `${SLIDE_TIME}ms` }}></span>}
+              </button>
+            ))}
+          </div>
+          <button type="button" className="hero-arrow hero-arrow-next" aria-label="Next slide" onClick={() => go(slide + 1)}>
+            <Icon name="chevron" size={18} />
+          </button>
         </div>
       </div>
 

@@ -86,3 +86,40 @@
   .hero-phones { margin-right: -70px; transform: scale(1.08); transform-origin: left center; }
   .hero-v3 .hero-title { font-size: clamp(42px, 4.9vw, 76px); }
 }
+
+/* ==========================================================
+   Hero slider
+   ========================================================== */
+.hero-slides { position: relative; z-index: 1; display: grid; }
+.hero-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), visibility 0.7s; }
+.hero-slide.is-active { opacity: 1; visibility: visible; transform: none; }
+.hero-slide .hero-lead strong { color: var(--white); }
+.hero-offer-visual { display: flex; justify-content: center; }
+.hero-offer-visual .of-phone-wrap { width: min(100%, 400px); }
+
+.hero-controls { grid-area: 2 / 1; display: flex; align-items: center; gap: 14px; margin-top: clamp(28px, 4vw, 44px); }
+.hero-arrow {
+  width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--sand); border: 1.5px solid rgba(240, 192, 88, 0.45);
+  transform: rotate(180deg); transition: background-color 0.25s, color 0.25s;
+}
+.hero-arrow-next { transform: none; }
+.hero-arrow:hover { background: var(--sand); color: var(--navy); }
+.hero-dots { display: flex; gap: 8px; }
+.hero-dot {
+  position: relative; overflow: hidden; width: 34px; height: 6px; padding: 0; border: none; cursor: pointer;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.22); transition: width 0.3s var(--ease);
+}
+.hero-dot.is-active { width: 64px; background: rgba(240, 192, 88, 0.35); }
+.hero-dot.is-active:not(:has(.hero-dot-fill)) { background: var(--sand); }
+.hero-dot-fill { position: absolute; inset: 0; background: var(--gold-grad); transform-origin: left; animation: hero-fill linear forwards; }
+@keyframes hero-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; transform: none; } }
+
+/* Packages section on the home page (cards only) */
+.of-pricing-head { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-bottom: clamp(40px, 5vw, 56px); text-align: center; }
+.of-pricing-title { font-family: "Montserrat", var(--sans); font-weight: 800; font-size: clamp(30px, 3.8vw, 50px); letter-spacing: -0.02em; color: var(--white); }
+.of-pricing-title span { color: var(--sand); }
+.hero-v3 .hero-title { text-wrap: balance; }
+@media (min-width: 1081px) { .hero-slide:nth-child(2) .hero-title { font-size: clamp(42px, 4.3vw, 66px); } }
