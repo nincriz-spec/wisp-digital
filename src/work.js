@@ -7,6 +7,20 @@ export const ads = [
 ];
 
 export const videos = [
+    {
+    src: "/work/videos/czsign.mp4",
+    poster: "/work/videos/czsign.jpeg",
+    title: "Chinese Zodiac Sign",
+    client: "Yhuknow",
+    handle: "Yhuknow",
+    link: "https://www.facebook.com/share/v/155oWpjdFca/?mibextid=wwXIfr",
+    platform: "Facebook",
+    views: "510K",
+    reacts: "11.4K",
+    comments: "968",
+    shares: "1.6K",
+    saves: "2.5K"
+  },
   {
     src: "/work/videos/bellezuxe-spf50.mp4",
     poster: "/work/videos/bellezuxe.jpeg",
@@ -65,4 +79,5 @@ export const videos = [
     link: "https://www.facebook.com/share/r/1ACuPGm4Uz/?mibextid=wwXIfr",
     platform: "Facebook"
   },
+
 ];
