@@ -3,8 +3,7 @@ import { Link } from "react-router-dom";
 import { projects } from "../data.js";
 import { ads, videos } from "../work.js";
 import Icon from "../components/Icon.jsx";
-import ProjectShowcase from "../components/Projects.jsx";
-import { CtaBand, PageHero, SectionHead } from "../components/Sections.jsx";
+import { Ghost, Pill, Statement, StudioCta, StudioHead, VideoStage, WorkStack } from "../components/Studio.jsx";
 
 // Placeholder tiles shown until real files are added
 function EmptyTiles({ label, count = 3, tall = false }) {
@@ -155,218 +154,60 @@ function AdsShowcase() {
   );
 }
 
-// Small social icons for video stats
-const StatIcon = ({ type }) => {
-  const paths = {
-    views: <><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>,
-    reacts: <path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7.1 4.5c2.1 0 3.6 1.1 4.9 2.9 1.3-1.8 2.8-2.9 4.9-2.9 3.7 0 6.1 3.7 4.6 7.3C19.5 16.4 12 21 12 21z" />,
-    comments: <path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.5-5.2A8.5 8.5 0 1 1 21 12z" />,
-    shares: <><path d="M14 4l7 7-7 7" /><path d="M21 11H11a8 8 0 0 0-8 8" /></>,
-  };
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill={type === "reacts" ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {paths[type]}
-    </svg>
-  );
-};
-
-const STAT_LABELS = { views: "views", reacts: "reacts", comments: "comments", shares: "shares" };
-
-const PLACEHOLDER_VIDEOS = [
-  { src: "pv-1", title: "Brand reels", client: "Coming soon", icon: "video" },
-  { src: "pv-2", title: "Product videos", client: "Coming soon", icon: "play" },
-  { src: "pv-3", title: "Vlogs", client: "Coming soon", icon: "social" },
-  { src: "pv-4", title: "Stories", client: "Coming soon", icon: "mobile" },
-];
-
-// Videos & reels: statement section with a phone-framed featured reel
-function ReelsStage() {
-  const items = videos.length > 0 ? videos : PLACEHOLDER_VIDEOS;
-  const isDemo = videos.length === 0;
-  const count = items.length;
-  const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const startX = useRef(null);
-  const go = (n) => {
-    setPlaying(false);
-    setActive(((n % count) + count) % count);
-  };
-  const item = items[active];
-  const prev = items[(active - 1 + count) % count];
-  const next = items[(active + 1) % count];
-
-  const onDown = (e) => { startX.current = e.clientX; };
-  const onUp = (e) => {
-    if (startX.current === null) return;
-    const dx = e.clientX - startX.current;
-    startX.current = null;
-    if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
-  };
-
-  const Face = ({ v, big }) =>
-    isDemo ? (
-      <span className="rl-ph">
-        <span className="rl-ph-icon"><Icon name={v.icon} size={big ? 30 : 22} /></span>
-        <strong>{v.title}</strong>
-        <small>Coming soon</small>
-      </span>
-    ) : v.poster ? (
-      <img src={v.poster} alt="" loading="lazy" draggable="false" />
-    ) : (
-      <video src={v.src} muted preload="metadata" playsInline />
-    );
-
-  return (
-    <section className="rl" id="videos">
-      <div className="rl-marquee" aria-hidden="true">
-        <div className="rl-marquee-track">
-          {Array.from({ length: 2 }, (_, k) => (
-            <span key={k}>REELS <i>✦</i> VLOGS <i>✦</i> STORIES <i>✦</i> CONTENT <i>✦</i>&nbsp;</span>
-          ))}
-        </div>
-      </div>
-      <span className="rl-glow" aria-hidden="true"></span>
-
-      <div className="container rl-grid">
-        <div className="rl-copy reveal">
-          <p className="rl-eyebrow">Videos &amp; reels</p>
-          <h2 className="rl-title">
-            Content that <span>moves</span> people.
-          </h2>
-          <p className="rl-lead">Scroll-stopping reels, vlogs and stories — shot, edited and posted to grow your brand.</p>
-          <ul className="rl-tags">
-            <li>Short-form reels</li>
-            <li>Vlogs</li>
-            <li>Stories</li>
-            <li>Product videos</li>
-          </ul>
-        </div>
-
-        <div className="rl-stage reveal" onPointerDown={onDown} onPointerUp={onUp}>
-          {count > 1 && (
-            <button type="button" className="rl-side is-left" onClick={() => go(active - 1)} aria-label={`Previous: ${prev.title || "video"}`}>
-              <Face v={prev} />
-            </button>
-          )}
-          {count > 1 && (
-            <button type="button" className="rl-side is-right" onClick={() => go(active + 1)} aria-label={`Next: ${next.title || "video"}`}>
-              <Face v={next} />
-            </button>
-          )}
-
-          <div className="rl-phone" key={item.src}>
-            <span className="rl-notch" aria-hidden="true"></span>
-            <div className="rl-screen">
-              {playing && !isDemo ? (
-                <video src={item.src} poster={item.poster} controls autoPlay playsInline />
-              ) : (
-                <button
-                  type="button"
-                  className="rl-cover"
-                  onClick={() => !isDemo && setPlaying(true)}
-                  aria-label={isDemo ? item.title : `Play ${item.title || "video"}`}
-                  disabled={isDemo}
-                >
-                  <Face v={item} big />
-                  {!isDemo && <span className="rl-play"><Icon name="play" size={26} /></span>}
-                  {!isDemo && (
-                    <>
-                      <span className="rl-social" aria-hidden="true">
-                        {["reacts", "comments", "shares"].filter((k) => item[k]).map((k) => (
-                          <span className="rl-social-item" key={k}>
-                            <span className={`rl-social-icon is-${k}`}><StatIcon type={k} /></span>
-                            {item[k]}
-                          </span>
-                        ))}
-                      </span>
-                      <span className="rl-overlay-text" aria-hidden="true">
-                        {(item.handle || item.client) && <strong>@{(item.handle || item.client).replace(/^@/, "").replace(/\s+/g, "").toLowerCase()}</strong>}
-                        {item.title && <span>{item.title}</span>}
-                        {item.views && <small><StatIcon type="views" /> {item.views} views</small>}
-                      </span>
-                    </>
-                  )}
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="container rl-bar">
-        <button type="button" className="wk-nav is-prev" aria-label="Previous video" onClick={() => go(active - 1)}><Icon name="chevron" size={20} /></button>
-        <div className="rl-caption" aria-live="polite">
-          <small>{item.client}</small>
-          <strong>{item.title || "Video"}</strong>
-          {!isDemo && (
-            <span className="rl-stats">
-              {["views", "reacts", "comments", "shares"].filter((k) => item[k]).map((k) => (
-                <span className="rl-stat" key={k} title={STAT_LABELS[k]}>
-                  <StatIcon type={k} /> {item[k]} <em>{STAT_LABELS[k]}</em>
-                </span>
-              ))}
-            </span>
-          )}
-        </div>
-        {!isDemo && item.link && (
-          <a className="rl-link" href={item.link} target="_blank" rel="noopener noreferrer">
-            Watch on {item.platform || "social media"} <Icon name="arrow" size={14} />
-          </a>
-        )}
-        <div className="rl-dots">
-          {items.map((v, i) => (
-            <button key={v.src} type="button" className={`rl-dot ${i === active ? "is-active" : ""}`} aria-label={`Show ${v.title || `video ${i + 1}`}`} onClick={() => go(i)} />
-          ))}
-        </div>
-        <span className="rl-count">{String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
-        <button type="button" className="wk-nav" aria-label="Next video" onClick={() => go(active + 1)}><Icon name="chevron" size={20} /></button>
-      </div>
-    </section>
-  );
-}
-
 export default function Work() {
   const tabs = [
     { id: "websites", label: "Websites & shops", icon: "website" },
     { id: "ads", label: "Ads & designs", icon: "ads" },
     { id: "videos", label: "Videos & reels", icon: "video" },
-  ];
+  ].filter((t) => t.id !== "ads" || ads.length > 0);
+
   return (
     <>
-      <PageHero
-        eyebrow="Our work"
-        title="Projects we're"
-        highlight="proud of."
+      <Statement
+        chip="Our work"
+        top="Projects"
+        bottom="we're"
+        gold="proud of."
         text="Websites, ad designs and videos we've created for our clients."
-      />
+      >
+        <Pill large />
+        <Ghost href="#videos">Watch our reels</Ghost>
+      </Statement>
 
       <div className="container">
-        <nav className="service-tabs svc-tabs wk-tabs" aria-label="Work categories">
+        <nav className="st-tabs st-tabs-links" aria-label="Work categories">
           {tabs.map((t) => (
-            <Link key={t.id} to={`/work#${t.id}`} className="service-tab">
-              <Icon name={t.icon} size={16} /> {t.label}
-            </Link>
+            <a key={t.id} href={`#${t.id}`} className="st-tab">
+              <Icon name={t.icon} size={15} /> {t.label}
+            </a>
           ))}
         </nav>
       </div>
 
-      <section className="section section-tight" id="websites">
+      <section className="st-sec st-work" id="websites">
         <div className="container">
-          <SectionHead eyebrow="Websites & shops" title="Sites we've" highlight="launched." />
-          {projects.length > 0 ? <ProjectShowcase /> : <EmptyTiles label="Websites coming soon" />}
+          <StudioHead chip="Websites & shops" title="Sites we've" gold="launched." />
+          {projects.length > 0 ? <WorkStack withAds={false} withVideos={false} /> : <EmptyTiles label="Websites coming soon" />}
         </div>
       </section>
 
-      <section className="section section-cream" id="ads">
+      {ads.length > 0 && (
+        <section className="st-sec st-ads" id="ads">
+          <div className="container">
+            <StudioHead chip="Ads & designs" title="Visuals that" gold="stop the scroll." />
+            <AdsShowcase />
+          </div>
+        </section>
+      )}
+
+      <section className="st-sec st-work st-reels">
         <div className="container">
-          <SectionHead eyebrow="Ads & designs" title="Visuals that" highlight="stop the scroll." />
-          <AdsShowcase />
+          <StudioHead chip="Videos & reels" title="Content that moves" gold="people." text="Keep scrolling: the reels slide by. Tap the middle one to play it." />
+          <VideoStage number="01" standalone />
         </div>
       </section>
 
-      <ReelsStage />
-
-      <CtaBand title="Your project could be" highlight="next." />
+      <StudioCta />
     </>
   );
 }

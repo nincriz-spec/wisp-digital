@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { services } from "../data.js";
 import Icon from "../components/Icon.jsx";
-import { CtaBand, PageHero, ProcessSteps, SectionHead } from "../components/Sections.jsx";
+import { ProcessSteps } from "../components/Sections.jsx";
+import { Ecosystem, Ghost, Pill, ServiceArt, Statement, StudioCta, StudioHead } from "../components/Studio.jsx";
 
 export default function Services() {
   const { hash } = useLocation();
@@ -19,56 +20,58 @@ export default function Services() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Services"
-        title="Everything your brand needs,"
-        highlight="in one team."
-        text="Websites, software systems, ads, marketing and content — designed, built and grown by one team, so everything feels like one brand."
-      />
+      <Statement
+        chip="Services"
+        top="Everything"
+        bottom="your brand"
+        gold="needs."
+        text="Websites, software systems, ads, marketing and content, designed, built and grown by one team, so everything feels like one brand."
+      >
+        <Pill large />
+        <Ghost href="#services-list">Explore services</Ghost>
+      </Statement>
 
-      {/* Service tabs, right under the heading */}
-      <section className="section section-tight svc-section" id="services-list">
+      {/* Service tabs */}
+      <section className="st-sec st-sec-tight" id="services-list">
         <div className="container">
-          <nav className="service-tabs svc-tabs" role="tablist" aria-label="Our services">
-            {services.map((item) => (
+          <nav className="st-tabs" role="tablist" aria-label="Our services">
+            {services.map((item, i) => (
               <button
                 key={item.id}
                 type="button"
                 role="tab"
                 aria-selected={item.id === activeId}
-                className={`service-tab ${item.id === activeId ? "is-active" : ""}`}
+                className={`st-tab ${item.id === activeId ? "is-active" : ""}`}
                 onClick={() => setActiveId(item.id)}
               >
-                <Icon name={item.icon} size={16} /> {item.title}
+                <small>{String(i + 1).padStart(2, "0")}</small> {item.title}
               </button>
             ))}
           </nav>
 
-          {/* The offer of the selected service */}
-          <article className="service-detail svc-panel" key={service.id} role="tabpanel">
-            <div className="service-detail-copy">
-              <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
+          {/* The selected service */}
+          <article className="st-panel" key={service.id} role="tabpanel">
+            <div className="st-panel-copy">
+              <span className="st-yr">{String(index + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
               <h2>{service.title}</h2>
-              <p className="service-intro">{service.intro}</p>
-              <div className="svc-actions">
-                <Link to={`/services/${service.id}`} className="btn btn-navy">
-                  {service.subscription ? "See subscription plans" : "See packages offered"} <Icon name="arrow" size={16} />
+              <p>{service.intro}</p>
+              <div className="st-actions">
+                <Link to={`/services/${service.id}`} className="st-pill">
+                  <span>{service.subscription ? "See subscription plans" : "See packages offered"}</span>
+                  <i><Icon name="arrow" size={15} /></i>
                 </Link>
-                <Link to="/contact" state={{ quote: { service: service.quoteName || service.title } }} className="btn btn-outline">
+                <Link to="/contact" state={{ quote: { service: service.quoteName || service.title } }} className="st-ghost">
                   Ask for a quote
                 </Link>
               </div>
             </div>
 
-            <div className="service-detail-card">
-              <span className="service-icon service-icon-lg"><Icon name={service.icon} size={28} /></span>
-              <p className="includes-title">What's included</p>
-              <ul className="includes">
+            <div className="st-panel-card">
+              <span className="st-panel-art"><ServiceArt id={service.id} /></span>
+              <p className="st-label">What's included</p>
+              <ul className="st-list">
                 {service.includes.map((item) => (
-                  <li key={item}>
-                    <span className="check" aria-hidden="true"><Icon name="check" size={14} /></span>
-                    {item}
-                  </li>
+                  <li key={item}><i><Icon name="check" size={12} /></i>{item}</li>
                 ))}
               </ul>
             </div>
@@ -76,14 +79,22 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="section section-cream">
+      <section className="st-sec st-eco">
+        <span className="st-beam" aria-hidden="true"></span>
         <div className="container">
-          <SectionHead eyebrow="How we work" title="Simple, clear and" highlight="done with care." center />
+          <StudioHead chip="One team" title="Where strategy, design & technology" gold="connect." />
+          <Ecosystem />
+        </div>
+      </section>
+
+      <section className="st-sec">
+        <div className="container">
+          <StudioHead chip="How we work" title="Simple, clear and" gold="done with care." />
           <ProcessSteps />
         </div>
       </section>
 
-      <CtaBand title="Not sure what you" highlight="need?" text="Tell us about your business and goals. We'll recommend the right mix of services for you." />
+      <StudioCta title="Not sure what you" gold="need?" text="Tell us about your business and goals. We'll recommend the right mix of services for you." />
     </>
   );
 }

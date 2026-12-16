@@ -2,21 +2,14 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { company, navLinks, services } from "../data.js";
 import Icon from "./Icon.jsx";
+import { Arrow, MARK } from "./Studio.jsx";
 
-export function Logo({ light = false }) {
+// Logo: white Wisp mark + name
+export function Logo() {
   return (
-    <span className={`logo-lockup ${light ? "is-light" : ""}`}>
-      <img
-        className="logo-mark-img"
-        src={light ? "/brand/wisp-mark-white.png" : "/brand/wisp-mark.png"}
-        alt=""
-        width="480"
-        height="258"
-      />
-      <span className="logo-words">
-        <span className="logo-name">WISP</span>
-        <span className="logo-sub">DIGITAL</span>
-      </span>
+    <span className="st-logo">
+      <img src={MARK} alt="" width="480" height="259" />
+      <span>Wisp Digital</span>
     </span>
   );
 }
@@ -24,7 +17,6 @@ export function Logo({ light = false }) {
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [dropOpen, setDropOpen] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -34,100 +26,110 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu whenever the page changes
+  // Close the menu whenever the page changes
+  useEffect(() => setMenuOpen(false), [pathname]);
+
+  // Stop the page from scrolling behind the open menu
   useEffect(() => {
-    setMenuOpen(false);
-    setDropOpen(false);
-  }, [pathname]);
+    document.body.classList.toggle("st-menu-open", menuOpen);
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="top-bar">
-        <div className="container top-bar-inner">
-          <span className="top-bar-tagline">{company.tagline}</span>
-          <span className="top-bar-contact">
-            <a href={`mailto:${company.email}`}>
-              <Icon name="mail" size={14} /> {company.email}
-            </a>
-            {company.whatsapp && (
-              <a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">
-                <Icon name="chat" size={14} /> WhatsApp {company.phone}
-              </a>
-            )}
-          </span>
-        </div>
-      </div>
-      <nav className="container nav" aria-label="Main">
-        <Link to="/" className="logo" aria-label={`${company.name} home`}>
-          <Logo light />
-        </Link>
+    <>
+      <header className={`st-header ${scrolled ? "is-scrolled" : ""}`}>
+        <nav className="container st-nav" aria-label="Main">
+          <Link to="/" className="st-brand" aria-label={`${company.name} home`}>
+            <Logo />
+          </Link>
 
-        <div className={`nav-links ${menuOpen ? "open" : ""}`} id="nav-links">
-          {navLinks.map((link) =>
-            link.to === "/services" ? (
-              <div className={`nav-drop ${dropOpen ? "is-open" : ""}`} key={link.to}>
+          <div className="st-links">
+            {navLinks.map((link) =>
+              link.to === "/services" ? (
+                <div className="st-drop" key={link.to}>
+                  <NavLink to={link.to} className={({ isActive }) => `st-link ${isActive ? "is-active" : ""}`}>
+                    {link.label} <Icon name="chevron" size={12} />
+                  </NavLink>
+                  <div className="st-drop-menu">
+                    {services.map((service) => (
+                      <NavLink key={service.id} to={`/services/${service.id}`} className="st-drop-item">
+                        <span className="st-drop-icon"><Icon name={service.icon} size={16} /></span>
+                        <span>{service.title}</span>
+                      </NavLink>
+                    ))}
+                    <Link to="/services" className="st-drop-all">All services →</Link>
+                  </div>
+                </div>
+              ) : (
                 <NavLink
+                  key={link.to}
                   to={link.to}
-                  className={({ isActive }) => `nav-link nav-drop-trigger ${isActive ? "is-active" : ""}`}
-                  aria-haspopup="true"
-                  aria-expanded={dropOpen}
+                  end={link.to === "/"}
+                  className={({ isActive }) => `st-link ${isActive ? "is-active" : ""}`}
                 >
                   {link.label}
                 </NavLink>
-                <button
-                  type="button"
-                  className="nav-drop-toggle"
-                  aria-label="Show services"
-                  aria-expanded={dropOpen}
-                  onClick={() => setDropOpen((open) => !open)}
-                >
-                  <Icon name="chevron" size={14} />
-                </button>
-                <div className="nav-drop-menu">
-                  {services.map((service) => (
-                    <NavLink key={service.id} to={`/services/${service.id}`} className="nav-drop-item">
-                      <span className="nav-drop-icon"><Icon name={service.icon} size={16} /></span>
-                      <span>{service.title}</span>
-                    </NavLink>
-                  ))}
-                  <Link to="/services" className="nav-drop-all">
-                    All services <Icon name="arrow" size={13} />
-                  </Link>
-                </div>
-              </div>
-            ) : (
+              )
+            )}
+          </div>
+
+          <Link to="/contact" className="st-pill st-nav-cta">
+            <span>Get a Free Quote</span>
+            <i><Arrow size={14} /></i>
+          </Link>
+          <button
+            type="button"
+            className={`st-dots ${menuOpen ? "is-open" : ""}`}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="st-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span></span><span></span><span></span><span></span>
+          </button>
+        </nav>
+      </header>
+
+      {/* Full-screen menu */}
+      <div className={`st-menu ${menuOpen ? "is-open" : ""}`} id="st-menu" aria-hidden={!menuOpen}>
+        <span className="st-glow" aria-hidden="true"></span>
+        <div className="container st-menu-inner">
+          <nav className="st-menu-links" aria-label="Menu">
+            {navLinks.map((link, i) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 end={link.to === "/"}
-                className={({ isActive }) => `nav-link ${isActive ? "is-active" : ""}`}
+                tabIndex={menuOpen ? 0 : -1}
+                className={({ isActive }) => (isActive ? "is-active" : "")}
+                style={{ transitionDelay: menuOpen ? `${0.05 + i * 0.05}s` : "0s" }}
               >
+                <small>{String(i + 1).padStart(2, "0")}</small>
                 {link.label}
               </NavLink>
-            )
-          )}
-          <Link to="/contact" className="btn btn-navy nav-cta-mobile">
-            Get a Free Quote
-          </Link>
+            ))}
+          </nav>
+          <div className="st-menu-side">
+            <p className="st-menu-label">Services</p>
+            {services.map((service) => (
+              <Link key={service.id} to={`/services/${service.id}`} tabIndex={menuOpen ? 0 : -1}>{service.title}</Link>
+            ))}
+            <p className="st-menu-label">Say hello</p>
+            <a href={`mailto:${company.email}`} tabIndex={menuOpen ? 0 : -1}>{company.email}</a>
+            {company.whatsapp && (
+              <a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer" tabIndex={menuOpen ? 0 : -1}>
+                WhatsApp {company.phone}
+              </a>
+            )}
+            <Link to="/contact" className="st-pill" tabIndex={menuOpen ? 0 : -1}>
+              <span>Get a Free Quote</span>
+              <i><Arrow size={14} /></i>
+            </Link>
+          </div>
         </div>
-
-        <div className="nav-right">
-          <Link to="/contact" className="btn btn-navy btn-icon-end nav-cta">
-            Get a Free Quote
-            <span className="btn-icon-box"><Icon name="arrow" size={16} /></span>
-          </Link>
-          <button
-            className="nav-toggle"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="nav-links"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span></span>
-            <span></span>
-          </button>
-        </div>
-      </nav>
-    </header>
+      </div>
+    </>
   );
 }

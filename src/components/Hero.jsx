@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { features, heroImage, quickLinks, quoteOptions } from "../data.js";
+import { Link } from "react-router-dom";
 import Icon from "./Icon.jsx";
 import { offer } from "../offer.js";
 import { PhoneAd } from "../pages/Packages.jsx";
+import { Ghost, MARK, Pill, Star } from "./Studio.jsx";
 
-// Small decorative pieces (hidden from screen readers)
+// Small decorative pieces (kept for older pages)
 export function Sparkle({ className = "" }) {
   return (
     <svg className={`sparkle ${className}`} viewBox="0 0 24 24" aria-hidden="true">
@@ -14,140 +14,32 @@ export function Sparkle({ className = "" }) {
   );
 }
 
-export function Cloud({ className = "" }) {
-  return (
-    <svg className={`cloud ${className}`} viewBox="0 0 120 60" aria-hidden="true">
-      <path d="M30 56a22 22 0 0 1-2-43.9A28 28 0 0 1 81 12a20 20 0 0 1 20 22 11 11 0 0 1-1 22z" />
-    </svg>
-  );
-}
-
-function DeviceMockup() {
-  return (
-    <div className="devices" aria-hidden="true">
-      <div className="laptop">
-        <div className="laptop-screen">
-          <div className="ms-nav">
-            <span className="ms-logo"></span>
-            <span className="ms-links"><i></i><i></i><i></i></span>
-            <span className="ms-btn"></span>
-          </div>
-          <div className="ms-hero">
-            <div className="ms-copy">
-              <p className="ms-eyebrow">YOUR BRAND</p>
-              <p className="ms-title">Beautifully <em>online.</em></p>
-              <span className="ms-line"></span>
-              <span className="ms-line short"></span>
-              <span className="ms-cta"></span>
-            </div>
-            <div className="ms-image"></div>
-          </div>
-          <div className="ms-cards"><i></i><i></i><i></i></div>
-        </div>
-        <div className="laptop-base"></div>
-      </div>
-
-      <div className="phone">
-        <div className="phone-notch"></div>
-        <div className="phone-screen">
-          <span className="ph-image"></span>
-          <p className="ph-title">New <em>collection</em></p>
-          <span className="ph-line"></span>
-          <span className="ph-line short"></span>
-          <span className="ph-btn"></span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function QuoteBar() {
-  const navigate = useNavigate();
-  const [form, setForm] = useState({
-    projectType: quoteOptions.projectType[0],
-    service: quoteOptions.service[0],
-    timeline: quoteOptions.timeline[0],
-  });
-
-  const update = (key) => (event) => setForm((prev) => ({ ...prev, [key]: event.target.value }));
-
-  const submit = (event) => {
-    event.preventDefault();
-    // Open the Contact page with the choices pre-filled in the form
-    navigate("/contact", { state: { quote: { ...form } } });
-  };
-
-  const fields = [
-    { key: "projectType", label: "Project type", icon: "layers" },
-    { key: "service", label: "Service", icon: "website" },
-    { key: "timeline", label: "Timeline", icon: "clock" },
-  ];
-
-  return (
-    <form className="quote-bar reveal" onSubmit={submit} aria-label="Get a quote">
-      {fields.map((field) => (
-        <label className="quote-field" key={field.key}>
-          <span className="quote-icon"><Icon name={field.icon} size={18} /></span>
-          <span className="quote-text">
-            <span className="quote-label">{field.label}</span>
-            <select value={form[field.key]} onChange={update(field.key)}>
-              {quoteOptions[field.key].map((option) => (
-                <option key={option}>{option}</option>
-              ))}
-            </select>
-          </span>
-        </label>
-      ))}
-      <button type="submit" className="btn btn-navy quote-submit">
-        Get a quote <Icon name="arrow" size={16} />
-      </button>
-    </form>
-  );
-}
-
-// Scrolling ribbon of what we do
-const ribbonWords = ["Websites", "Software systems", "Ad creatives", "Social media", "Marketing", "Reels & vlogs", "Branding"];
-
-export function Ribbon() {
-  const row = (hidden) => (
-    <div className="ribbon-row" aria-hidden={hidden || undefined}>
-      {ribbonWords.map((word) => (
-        <span className="ribbon-item" key={word}>
-          {word} <Sparkle className="ribbon-star" />
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <div className="ribbon" role="presentation">
-      <div className="ribbon-track">
-        {row(false)}
-        {row(true)}
-      </div>
-    </div>
-  );
-}
-
-const SLIDE_COUNT = 2;
 const SLIDE_TIME = 8000; // milliseconds per slide
+const SLIDES = 3;
 
 export default function Hero() {
-  const checks = ["Written quote before we start", "You approve every design", "Clients in the Philippines & abroad"];
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (paused || reduce) return undefined;
-    const timer = setTimeout(() => setSlide((s) => (s + 1) % SLIDE_COUNT), SLIDE_TIME);
+    const timer = setTimeout(() => setSlide((s) => (s + 1) % SLIDES), SLIDE_TIME);
     return () => clearTimeout(timer);
   }, [slide, paused]);
 
-  const go = (n) => setSlide((n + SLIDE_COUNT) % SLIDE_COUNT);
+  const go = (n) => setSlide((n + SLIDES) % SLIDES);
+  const tab = (i) => (slide === i ? 0 : -1);
+  const slideProps = (i) => ({
+    className: `st-slide st-slide-${i + 1} ${slide === i ? "is-active" : ""}`,
+    "aria-hidden": slide !== i,
+    "aria-roledescription": "slide",
+    "aria-label": `${i + 1} of ${SLIDES}`,
+  });
 
   return (
     <section
-      className="hero hero-v3"
+      className={`st-hero is-s${slide + 1}`}
       aria-roledescription="carousel"
       aria-label="Highlights"
       onMouseEnter={() => setPaused(true)}
@@ -155,114 +47,119 @@ export default function Hero() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <span className="hero-beam hero-beam-1" aria-hidden="true"></span>
-      <span className="hero-beam hero-beam-2" aria-hidden="true"></span>
+      <span className="st-glow st-glow-a" aria-hidden="true"></span>
+      <span className="st-glow st-glow-b" aria-hidden="true"></span>
+      <span className="st-grain" aria-hidden="true"></span>
 
-      <div className="container hero-slides">
-        {/* Slide 1 */}
-        <div className={`hero-slide hero-grid ${slide === 0 ? "is-active" : ""}`} aria-hidden={slide !== 0} aria-roledescription="slide" aria-label="1 of 2">
-          <div className="hero-copy">
-            <p className="hero-badge">Websites · Social media · Ads · Content</p>
-            <h1 className="hero-title">
-              Websites That Impress. <span className="hero-gold">Brands That Rise.</span>
-            </h1>
-            <p className="hero-lead">
-              One creative team for your website, social media, ads and content, with clear prices and no surprises.
-            </p>
-            <div className="hero-actions">
-              <Link to="/contact" className="btn hero-btn-gold" tabIndex={slide === 0 ? 0 : -1}>
-                Get a Free Quote <Icon name="arrow" size={18} />
-              </Link>
-              <Link to="/work" className="btn hero-btn-line" tabIndex={slide === 0 ? 0 : -1}>
-                See Our Work
-              </Link>
+      <div className="container st-slides">
+        {/* Slide 1: statement */}
+        <div {...slideProps(0)}>
+          <h1 className="st-big st-hero-title">
+            <span className="st-line">Look Premium</span>
+            <span className="st-line st-line-2">
+              <span>Grow</span>
+              <img className="st-mark" src={MARK} alt="" width="480" height="259" />
+              <span className="st-gold">Faster</span>
+            </span>
+          </h1>
+          <div className="st-statement-row">
+            <div className="st-lede-box">
+              <span className="st-stars" aria-hidden="true"><Star /><Star /><Star /><Star /><Star /></span>
+              <strong>Effortlessly elevated.</strong>
+              <p className="st-lede">Websites, software, ads, marketing and content, crafted by one small team that gives your brand full attention.</p>
             </div>
-            <ul className="hero-checks">
-              {checks.map((item) => (
-                <li key={item}>
-                  <span className="hero-check" aria-hidden="true"><Icon name="check" size={13} /></span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="hero-phones">
-            <img
-              src="/brand/hero-phones.webp"
-              alt="Websites and pages we've built: iTravel, a Facebook page for Don Isabelo Cakes, and the Offbeatz online shop"
-              width="1200"
-              height="1005"
-            />
-            <div className="hero-note hero-note-inquiry" aria-hidden="true">
-              <span className="hero-note-icon is-blue"><Icon name="chat" size={18} /></span>
-              <span><strong>New inquiry</strong><small>Just now</small></span>
-            </div>
-            <div className="hero-note hero-note-launch" aria-hidden="true">
-              <span className="hero-note-icon is-green"><Icon name="check" size={18} /></span>
-              <span><strong>Website launched</strong><small>Fast · Mobile-ready</small></span>
+            <div className="st-actions">
+              <Pill large />
+              <Ghost to="/work">See Our Work</Ghost>
             </div>
           </div>
         </div>
 
-        {/* Slide 2: starter packages */}
-        <div className={`hero-slide hero-grid ${slide === 1 ? "is-active" : ""}`} aria-hidden={slide !== 1} aria-roledescription="slide" aria-label="2 of 2">
-          <div className="hero-copy">
-            <p className="hero-badge">{offer.badge}</p>
-            <h2 className="hero-title">
-              {offer.titleTop} <span className="hero-gold">{offer.titleGold}</span>
-            </h2>
-            <p className="hero-lead">
-              <strong>{offer.leadBold}</strong> {offer.lead}
-            </p>
-            <div className="hero-actions">
-              <Link to="/contact" className="btn hero-btn-gold" tabIndex={slide === 1 ? 0 : -1}>
-                Get a Free Quote <Icon name="arrow" size={18} />
-              </Link>
-              <Link to="/#packages" className="btn hero-btn-line" tabIndex={slide === 1 ? 0 : -1}>
-                See Packages
-              </Link>
+        {/* Slide 2: websites */}
+        <div {...slideProps(1)}>
+          <div className="st-split">
+            <div>
+              <p className="st-kicker"><Star /> Websites · Social media · Ads · Content</p>
+              <h2 className="st-slide-title">
+                Websites that impress. <span className="st-gold">Brands that rise.</span>
+              </h2>
+              <p className="st-lede">One creative team for your website, social media, ads and content, with a clear plan and no surprises.</p>
+              <div className="st-actions">
+                <Link to="/contact" className="st-pill is-lg" tabIndex={tab(1)}>
+                  <span>Get a Free Quote</span><i><Icon name="arrow" size={18} /></i>
+                </Link>
+                <Link to="/work" className="st-ghost" tabIndex={tab(1)}>See Our Work</Link>
+              </div>
             </div>
-            <ul className="hero-checks">
-              {offer.checklist.map((item) => (
-                <li key={item}>
-                  <span className="hero-check" aria-hidden="true"><Icon name="check" size={13} /></span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="hero-offer-visual">
-            <PhoneAd />
+            <div className="st-phones">
+              <img
+                src="/brand/hero-phones.webp"
+                alt="Websites and pages we've built: iTravel, a Facebook page for Don Isabelo Cakes, and the Offbeatz online shop"
+                width="1200"
+                height="1005"
+              />
+              <span className="st-note st-note-1" aria-hidden="true">
+                <i><Icon name="chat" size={16} /></i>
+                <span><strong>New inquiry</strong><small>Just now</small></span>
+              </span>
+              <span className="st-note st-note-2" aria-hidden="true">
+                <i><Icon name="check" size={16} /></i>
+                <span><strong>Website launched</strong><small>Fast · Mobile-ready</small></span>
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Controls */}
-        <div className="hero-controls">
-          <button type="button" className="hero-arrow" aria-label="Previous slide" onClick={() => go(slide - 1)}>
-            <Icon name="chevron" size={18} />
-          </button>
-          <div className="hero-dots">
-            {Array.from({ length: SLIDE_COUNT }, (_, i) => (
-              <button
-                key={i}
-                type="button"
-                className={`hero-dot ${slide === i ? "is-active" : ""}`}
-                aria-label={`Go to slide ${i + 1}`}
-                aria-current={slide === i}
-                onClick={() => go(i)}
-              >
-                {slide === i && !paused && <span className="hero-dot-fill" key={slide} style={{ animationDuration: `${SLIDE_TIME}ms` }}></span>}
-              </button>
-            ))}
+        {/* Slide 3: founding offer */}
+        <div {...slideProps(2)}>
+          <div className="st-split">
+            <div>
+              <p className="st-kicker"><Star /> {offer.badge}</p>
+              <h2 className="st-slide-title">
+                {offer.titleTop} <span className="st-gold">{offer.titleGold}</span>
+              </h2>
+              <p className="st-lede"><strong>{offer.leadBold}</strong> {offer.lead}</p>
+              <ul className="st-checks">
+                {offer.checklist.map((item) => (
+                  <li key={item}><i><Icon name="check" size={12} /></i>{item}</li>
+                ))}
+              </ul>
+              <div className="st-actions">
+                <Link to="/contact" className="st-pill is-lg" tabIndex={tab(2)}>
+                  <span>Get a Free Quote</span><i><Icon name="arrow" size={18} /></i>
+                </Link>
+                <Link to="/#packages" className="st-ghost" tabIndex={tab(2)}>See Packages</Link>
+              </div>
+            </div>
+            <div className="st-offer-visual">
+              <PhoneAd />
+            </div>
           </div>
-          <button type="button" className="hero-arrow hero-arrow-next" aria-label="Next slide" onClick={() => go(slide + 1)}>
-            <Icon name="chevron" size={18} />
-          </button>
         </div>
       </div>
 
-      <Ribbon />
+      {/* Slide controls */}
+      <div className="container st-controls">
+        <span className="st-count"><b>{String(slide + 1).padStart(2, "0")}</b> / {String(SLIDES).padStart(2, "0")}</span>
+        <div className="st-bars">
+          {Array.from({ length: SLIDES }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              className={`st-bar ${slide === i ? "is-active" : ""} ${i < slide ? "is-done" : ""}`}
+              aria-label={`Go to slide ${i + 1}`}
+              aria-current={slide === i}
+              onClick={() => go(i)}
+            >
+              {slide === i && <i key={slide} style={{ animationDuration: `${SLIDE_TIME}ms`, animationPlayState: paused ? "paused" : "running" }}></i>}
+            </button>
+          ))}
+        </div>
+        <div className="st-arrows-inline">
+          <button type="button" aria-label="Previous slide" onClick={() => go(slide - 1)}>←</button>
+          <button type="button" aria-label="Next slide" onClick={() => go(slide + 1)}>→</button>
+        </div>
+      </div>
     </section>
   );
 }

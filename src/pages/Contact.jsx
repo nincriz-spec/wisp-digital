@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { company, faqs } from "../data.js";
 import ContactForm from "../components/ContactForm.jsx";
 import Icon from "../components/Icon.jsx";
-import { PageHero, SectionHead } from "../components/Sections.jsx";
+import { Statement, StudioHead } from "../components/Studio.jsx";
 
 function Faq() {
   const [open, setOpen] = useState(0);
@@ -37,14 +37,15 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Contact"
-        title="Ready to"
-        highlight="rise?"
+      <Statement
+        chip="Contact"
+        top="Let's make"
+        bottom="it"
+        gold="rise."
         text="Tell us about your business and what you need. We'll get back to you with ideas and a clear quote."
       />
 
-      <section className="section section-tight">
+      <section className="st-sec st-sec-tight st-contact">
         <div className="container contact-grid">
           <div className="contact-copy reveal">
             <h2 className="contact-subtitle">Let's talk about your project.</h2>
@@ -82,9 +83,9 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="section section-cream">
+      <section className="st-sec">
         <div className="container faq-wrap">
-          <SectionHead eyebrow="FAQ" title="Questions," highlight="answered." center />
+          <StudioHead chip="FAQ" title="Questions," gold="answered." />
           <Faq />
         </div>
       </section>

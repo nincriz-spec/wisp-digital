@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { company, services } from "../data.js";
 import Icon from "../components/Icon.jsx";
 import Packages from "../components/Packages.jsx";
-import { CtaBand, PageHero } from "../components/Sections.jsx";
+import { Statement, StudioCta } from "../components/Studio.jsx";
 import NotFound from "./NotFound.jsx";
 
 // One page per service, e.g. /services/websites, with that service's packages.
@@ -29,10 +29,10 @@ export default function ServicePackages() {
 
   return (
     <>
-      <PageHero
-        eyebrow={service.subscription ? `${name} subscriptions` : `${name} packages`}
-        title={name}
-        highlight={`${plural}.`}
+      <Statement
+        chip={service.subscription ? `${name} subscriptions` : `${name} packages`}
+        top={name}
+        gold={`${plural}.`}
         text={service.intro}
       />
 
@@ -44,7 +44,7 @@ export default function ServicePackages() {
       </div>
 
       {service.subscription && (
-        <section className="section section-tight">
+        <section className="st-sec st-sec-tight">
           <div className="container">
             <div className="how-grid">
               {service.howItWorks.map((item) => (
@@ -59,7 +59,7 @@ export default function ServicePackages() {
         </section>
       )}
 
-      <section className="section section-tight">
+      <section className="st-sec st-sec-tight">
         <div className="container">
           <Packages service={service} />
 
@@ -79,7 +79,7 @@ export default function ServicePackages() {
         </div>
       </section>
 
-      <section className="section section-cream">
+      <section className="st-sec st-sec-tight">
         <div className="container">
           <p className="eyebrow reveal">Other services</p>
           <nav className="service-tabs reveal" aria-label="Other services">
@@ -92,7 +92,7 @@ export default function ServicePackages() {
         </div>
       </section>
 
-      <CtaBand />
+      <StudioCta />
     </>
   );
 }

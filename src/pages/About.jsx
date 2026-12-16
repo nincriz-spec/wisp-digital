@@ -1,30 +1,14 @@
-import { Link } from "react-router-dom";
 import { about, projects, services, team, values } from "../data.js";
 import Icon from "../components/Icon.jsx";
-import { CtaBand, SectionHead, TeamGrid } from "../components/Sections.jsx";
+import { TeamGrid } from "../components/Sections.jsx";
+import { Ghost, Pill, Statement, StudioCta, StudioHead } from "../components/Studio.jsx";
 
 // Why work with a new studio — honest reasons, no made-up numbers
 const reasons = [
-  {
-    icon: "team",
-    title: "Founder-led, always",
-    text: "The people who start your project are the people who finish it. No hand-offs, no junior teams.",
-  },
-  {
-    icon: "chat",
-    title: "A direct line to us",
-    text: "Message us on WhatsApp or email and talk straight to the person doing the work.",
-  },
-  {
-    icon: "code",
-    title: "Modern from day one",
-    text: "We build with today's tools, so your website and systems are fast, secure and easy to grow.",
-  },
-  {
-    icon: "growth",
-    title: "Founding client rates",
-    text: "As a new studio, our first clients get special rates — and our full attention.",
-  },
+  { icon: "team", title: "Founder-led, always", text: "The people who start your project are the people who finish it. No hand-offs, no junior teams." },
+  { icon: "chat", title: "A direct line to us", text: "Message us on WhatsApp or email and talk straight to the person doing the work." },
+  { icon: "code", title: "Modern from day one", text: "We build with today's tools, so your website and systems are fast, secure and easy to grow." },
+  { icon: "growth", title: "Founding client rates", text: "As a new studio, our first clients get special rates — and our full attention." },
 ];
 
 const valueIcons = ["design", "layers", "growth", "support", "team"];
@@ -34,53 +18,40 @@ export default function About() {
     { value: team.length, label: "Team members" },
     { value: services.length, label: "Services in one place" },
     { value: projects.length, label: "Brands launched" },
-    { value: "1", label: "Team, one brand" },
+    { value: 1, label: "Team, one brand" },
   ];
 
   return (
     <>
-      {/* Hero: who we are + what "wisp" means */}
-      <section className="page-hero about-hero">
-        <div className="container about-hero-grid">
-          <div className="about-hero-copy">
-            <p className="eyebrow reveal">About us</p>
-            <h1 className="page-title reveal">
-              A new studio with a <span className="gold">big passion.</span>
-            </h1>
-            <p className="page-lead reveal">
-              Wisp Digital is a small, founder-led team of a developer, a designer and marketers — building websites, software and campaigns for businesses that want to look great and grow online.
-            </p>
-            <div className="about-hero-actions reveal">
-              <Link to="/contact" className="btn btn-navy">
-                Work with us <Icon name="arrow" size={16} />
-              </Link>
-              <a href="#team" className="btn btn-outline">Meet the team</a>
-            </div>
-          </div>
+      <Statement
+        chip="About us"
+        top="Small team."
+        bottom="Big"
+        gold="passion."
+        text="Wisp Digital is a small, founder-led team of a developer, a designer and marketers, building websites, software and campaigns for businesses that want to look great and grow online."
+      >
+        <Pill large>Work with us</Pill>
+        <Ghost href="#team">Meet the team</Ghost>
+      </Statement>
 
-          <figure className="about-word reveal" aria-label="What wisp means">
-            <svg className="about-word-wisp" viewBox="0 0 300 120" aria-hidden="true">
-              <path d="M5 80 C 60 25, 110 120, 160 65 S 250 15, 295 50" />
-              <path d="M15 100 C 75 55, 120 135, 175 85 S 255 45, 290 75" />
-              <path d="M30 60 C 85 10, 135 95, 180 45 S 245 5, 280 25" />
-            </svg>
-            <p className="about-word-term">wisp</p>
-            <p className="about-word-phon">/wɪsp/ · noun</p>
-            <p className="about-word-def">A thin, high cloud that drifts above everything else.</p>
-            <p className="about-word-note">
-              That's how we want our work to feel — <em>light, refined and always a level higher.</em>
-            </p>
-          </figure>
+      {/* What "wisp" means */}
+      <section className="st-sec st-define">
+        <div className="container st-define-inner reveal">
+          <p className="st-define-word">wisp <small>/wɪsp/ · noun</small></p>
+          <p className="st-define-text">
+            A thin, high cloud that drifts <span className="st-gold">above everything else.</span>
+          </p>
+          <p className="st-define-note">That's how we want our work to feel: light, refined and always a level higher.</p>
         </div>
       </section>
 
       {/* Quick facts */}
-      <section className="about-facts-wrap">
+      <section className="st-facts-wrap">
         <div className="container">
-          <ul className="about-facts">
+          <ul className="st-facts">
             {facts.map((fact) => (
               <li key={fact.label} className="reveal">
-                <strong>{fact.value}</strong>
+                <strong>{String(fact.value).padStart(2, "0")}</strong>
                 <span>{fact.label}</span>
               </li>
             ))}
@@ -89,15 +60,12 @@ export default function About() {
       </section>
 
       {/* Story */}
-      <section className="section">
-        <div className="container story">
-          <div className="story-label reveal">
-            <p className="eyebrow">Our story</p>
-            <h2>
-              Built on what <span className="gold">we love.</span>
-            </h2>
+      <section className="st-sec">
+        <div className="container st-story">
+          <div className="reveal">
+            <StudioHead left chip="Our story" title="Built on what we" gold="love." />
           </div>
-          <div className="story-text reveal">
+          <div className="st-story-text reveal">
             {about.story.map((paragraph) => (
               <p key={paragraph.slice(0, 20)}>{paragraph}</p>
             ))}
@@ -106,15 +74,14 @@ export default function About() {
       </section>
 
       {/* Why a new studio */}
-      <section className="section section-cream">
+      <section className="st-sec">
         <div className="container">
-          <SectionHead eyebrow="Why work with us" title="New studio," highlight="full attention." center>
-            <p className="section-lead">Being new is our advantage — every client gets our best work and our full focus.</p>
-          </SectionHead>
-          <div className="about-reasons">
-            {reasons.map((reason) => (
-              <article className="about-reason reveal" key={reason.title}>
-                <span className="about-reason-icon"><Icon name={reason.icon} size={22} /></span>
+          <StudioHead chip="Why work with us" title="New studio," gold="full attention." text="Being new is our advantage: every client gets our best work and our full focus." />
+          <div className="st-cards st-cards-4">
+            {reasons.map((reason, i) => (
+              <article className="st-card reveal" key={reason.title}>
+                <span className="st-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="st-card-icon"><Icon name={reason.icon} size={22} /></span>
                 <h3>{reason.title}</h3>
                 <p>{reason.text}</p>
               </article>
@@ -124,28 +91,28 @@ export default function About() {
       </section>
 
       {/* Mission & vision */}
-      <section className="section">
-        <div className="container mv-grid">
-          <article className="mv-card reveal">
-            <p className="eyebrow">Our mission</p>
-            <p className="mv-text">{about.mission}</p>
+      <section className="st-sec">
+        <div className="container st-mv">
+          <article className="st-mv-card reveal">
+            <span className="st-chip-sm">Our mission</span>
+            <p>{about.mission}</p>
           </article>
-          <article className="mv-card mv-card-dark reveal">
-            <p className="eyebrow">Our vision</p>
-            <p className="mv-text">{about.vision}</p>
+          <article className="st-mv-card is-gold reveal">
+            <span className="st-chip-sm">Our vision</span>
+            <p>{about.vision}</p>
           </article>
         </div>
       </section>
 
       {/* Values */}
-      <section className="section section-cream">
+      <section className="st-sec">
         <div className="container">
-          <SectionHead eyebrow="Our values" title="What we" highlight="stand for." />
-          <div className="values-grid">
+          <StudioHead chip="Our values" title="What we" gold="stand for." />
+          <div className="st-values">
             {values.map((value, index) => (
-              <article className="value-card about-value reveal" key={value.title}>
-                <span className="about-value-icon"><Icon name={valueIcons[index % valueIcons.length]} size={20} /></span>
-                <span className="value-num">{String(index + 1).padStart(2, "0")}</span>
+              <article className="st-value reveal" key={value.title}>
+                <span className="st-num">{String(index + 1).padStart(2, "0")}</span>
+                <span className="st-card-icon"><Icon name={valueIcons[index % valueIcons.length]} size={20} /></span>
                 <h3>{value.title}</h3>
                 <p>{value.text}</p>
               </article>
@@ -155,16 +122,14 @@ export default function About() {
       </section>
 
       {/* Team */}
-      <section className="section" id="team">
+      <section className="st-sec" id="team">
         <div className="container">
-          <SectionHead eyebrow="Our team" title="The people" highlight="behind Wisp." center>
-            <p className="section-lead">Tap a card to read more about each of us.</p>
-          </SectionHead>
+          <StudioHead chip="Our team" title="The people behind" gold="Wisp." text="Tap a card to read more about each of us." />
           <TeamGrid />
         </div>
       </section>
 
-      <CtaBand title="Let's build something" highlight="together." />
+      <StudioCta title="Let's build something" gold="together." />
     </>
   );
 }

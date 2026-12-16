@@ -12,6 +12,7 @@ import "./nav.css";
 import "./about.css";
 import "./hero.css";
 import "./work.css";
+import "./studio.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
