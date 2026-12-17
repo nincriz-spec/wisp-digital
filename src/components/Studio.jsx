@@ -6,6 +6,7 @@ import { company, projects, services } from "../data.js";
 import { ads, videos } from "../work.js";
 import Icon from "./Icon.jsx";
 import HaloArt from "./HaloArt.jsx";
+import { Words } from "./Wow.jsx";
 
 export const MARK = "/brand/wisp-mark-white.png";
 
@@ -65,7 +66,7 @@ export function StudioHead({ chip, title, gold, text, left = false }) {
     <div className={`st-head reveal ${left ? "is-left" : ""}`}>
       <Chip>{chip}</Chip>
       <h2>
-        {title} {gold && <span className="st-gold">{gold}</span>}
+        <Words text={title} gold={gold} />
       </h2>
       {text && <p>{text}</p>}
     </div>
@@ -612,7 +613,7 @@ export function StudioCta({
       <span className="st-glow" aria-hidden="true"></span>
       <div className="container">
         <h2 className="reveal">
-          {title} <span className="st-gold">{gold}</span>
+          <Words text={title} gold={gold} />
         </h2>
         <p className="reveal">{text}</p>
         <div className="st-actions reveal">

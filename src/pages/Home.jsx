@@ -3,12 +3,19 @@ import Hero from "../components/Hero.jsx";
 import { StarterPackages } from "./Packages.jsx";
 import { TeamGrid } from "../components/Sections.jsx";
 import { Ecosystem, Marquee, ServiceGrid, StudioCta, StudioHead, WorkStack } from "../components/Studio.jsx";
+import { ScrubText } from "../components/Wow.jsx";
 
 export default function Home() {
   return (
     <>
       <Hero />
       <Marquee />
+
+      <section className="st-sec st-sec-tight">
+        <div className="container">
+          <ScrubText text="We're a small studio with big standards. Every website, ad and reel we make is built to *look premium* and *bring in real customers* for your business." />
+        </div>
+      </section>
 
       <section className="st-sec">
         <div className="container">

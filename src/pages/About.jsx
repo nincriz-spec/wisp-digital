@@ -2,6 +2,7 @@ import { about, projects, services, team, values } from "../data.js";
 import Icon from "../components/Icon.jsx";
 import { TeamGrid } from "../components/Sections.jsx";
 import { Ghost, Pill, Statement, StudioCta, StudioHead } from "../components/Studio.jsx";
+import { ScrubText } from "../components/Wow.jsx";
 
 // Why work with a new studio — honest reasons, no made-up numbers
 const reasons = [
@@ -38,9 +39,7 @@ export default function About() {
       <section className="st-sec st-define">
         <div className="container st-define-inner reveal">
           <p className="st-define-word">wisp <small>/wɪsp/ · noun</small></p>
-          <p className="st-define-text">
-            A thin, high cloud that drifts <span className="st-gold">above everything else.</span>
-          </p>
+          <ScrubText className="st-define-text" text="A thin, high cloud that drifts *above everything else.*" />
           <p className="st-define-note">That's how we want our work to feel: light, refined and always a level higher.</p>
         </div>
       </section>

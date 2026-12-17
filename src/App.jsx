@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import useReveal from "./hooks/useReveal.js";
 import ScrollManager from "./components/ScrollManager.jsx";
+import WowEffects from "./components/Wow.jsx";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import ChatButton from "./components/ChatButton.jsx";
@@ -20,6 +21,7 @@ export default function App() {
   return (
     <>
       <ScrollManager />
+      <WowEffects />
       <Header />
       <main>
         <Routes>
