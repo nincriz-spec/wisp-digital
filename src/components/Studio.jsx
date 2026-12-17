@@ -1,10 +1,11 @@
 // Wisp Digital — "statement" building blocks for the new design.
 // Shared by Home, Services, About, Work and Contact.
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { projects, services } from "../data.js";
+import { Link, useLocation } from "react-router-dom";
+import { company, projects, services } from "../data.js";
 import { ads, videos } from "../work.js";
 import Icon from "./Icon.jsx";
+import HaloArt from "./HaloArt.jsx";
 
 export const MARK = "/brand/wisp-mark-white.png";
 
@@ -14,6 +15,16 @@ export function Star({ size = 12 }) {
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" />
     </svg>
+  );
+}
+
+// Small gold orb with a dot circling it (used inside the big headlines)
+export function OrbitDot() {
+  return (
+    <span className="st-orbit" aria-hidden="true">
+      <span className="st-orbit-ball"></span>
+      <span className="st-orbit-path"><i></i></span>
+    </span>
   );
 }
 
@@ -62,21 +73,28 @@ export function StudioHead({ chip, title, gold, text, left = false }) {
 }
 
 // Page-top statement: huge two-line title with the Wisp mark
-export function Statement({ chip, top, bottom, gold, text, children }) {
+export function Statement({ chip, top, bottom, gold, text, children, art }) {
+  const { pathname } = useLocation();
+  // About page: moving gold clouds. Other pages: no big art (the headline has the small orb).
+  const kind = art || (pathname.startsWith("/about") ? "cloud" : null);
+  // Something to look at in the space above the gold word
+  const aside = pathname === "/services" ? <ServiceConstellation /> : pathname === "/work" ? <WorkDeck /> : pathname === "/contact" ? <ReplyCard /> : null;
   return (
-    <section className="st-statement">
+    <section className={`st-statement ${kind ? `has-art art-${kind}` : ""} ${aside ? "has-aside" : ""}`}>
       <span className="st-glow" aria-hidden="true"></span>
       <span className="st-grain" aria-hidden="true"></span>
+      {kind && <HaloArt kind={kind} className="ha-statement" />}
       <div className="container st-statement-inner">
         <Chip>{chip}</Chip>
         <h1 className="st-big">
           <span className="st-line st-rise">{top}</span>
           <span className="st-line st-line-2 st-rise" style={{ animationDelay: "0.12s" }}>
             {bottom && <span>{bottom}</span>}
-            <img className="st-mark" src={MARK} alt="" width="480" height="259" />
+            <OrbitDot />
             <span className="st-gold">{gold}</span>
           </span>
         </h1>
+        {aside && <div className="st-aside st-rise" style={{ animationDelay: "0.45s" }}>{aside}</div>}
         {(text || children) && (
           <div className="st-statement-row st-rise" style={{ animationDelay: "0.3s" }}>
             {text && <p className="st-lede">{text}</p>}
@@ -603,5 +621,122 @@ export function StudioCta({
         </div>
       </div>
     </section>
+  );
+}
+
+// ---------- Statement extras ----------
+
+// Services: the five services drifting in a slow circle, joined by gold lines
+export function ServiceConstellation() {
+  const [angle, setAngle] = useState(0);
+  const [on, setOn] = useState(0);
+  useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return undefined;
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now) => { setAngle(((now - start) / 60000) * Math.PI * 2); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    const t = setInterval(() => setOn((n) => (n + 1) % services.length), 2200);
+    return () => { cancelAnimationFrame(raf); clearInterval(t); };
+  }, []);
+  const pts = services.map((_, i) => {
+    const a = angle + (i / services.length) * Math.PI * 2 - Math.PI / 2;
+    return { x: 50 + Math.cos(a) * 34, y: 50 + Math.sin(a) * 30 };
+  });
+  return (
+    <div className="st-const" aria-label="Our services">
+      <svg className="st-const-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {pts.map((p, i) => {
+          const q = pts[(i + 1) % pts.length];
+          return <line key={`r${i}`} x1={p.x} y1={p.y} x2={q.x} y2={q.y} vectorEffect="non-scaling-stroke" />;
+        })}
+        {pts.map((p, i) => (
+          <line key={`c${i}`} className={i === on ? "is-on" : ""} x1="50" y1="50" x2={p.x} y2={p.y} vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>
+      <span className="st-const-core" aria-hidden="true"><OrbitDot /></span>
+      {services.map((s, i) => (
+        <Link key={s.id} to={`/services/${s.id}`} className={`st-const-card ${i === on ? "is-on" : ""}`} style={{ left: `${pts[i].x}%`, top: `${pts[i].y}%` }}>
+          <i><Icon name={s.icon} size={14} /></i>
+          {s.title}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+// Work: real covers and ad designs fanned like cards, shuffling
+export function WorkDeck() {
+  const pics = [
+    ...videos.filter((v) => v.poster).map((v) => ({ src: v.poster, label: v.client || v.title, video: true })),
+    ...ads.map((a) => ({ src: a.src, label: a.client || a.title })),
+  ].slice(0, 4);
+  const items = pics.length >= 3 ? pics : [
+    { label: "Websites" }, { label: "Ad designs" }, { label: "Reels" }, { label: "Content" },
+  ];
+  const [top, setTop] = useState(0);
+  useEffect(() => {
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return undefined;
+    const t = setInterval(() => setTop((n) => (n + 1) % items.length), 2800);
+    return () => clearInterval(t);
+  }, [items.length]);
+  const n = items.length;
+  return (
+    <Link to="/work#videos" className="st-deck" aria-label="See our work">
+      {items.map((it, i) => {
+        const pos = (i - top + n) % n; // 0 = front
+        const spread = pos - (n - 1) / 2;
+        return (
+          <span
+            key={it.src || it.label}
+            className={`st-deck-card ${pos === 0 ? "is-front" : ""}`}
+            style={{
+              transform: `translate(-50%, -50%) translateX(${spread * 40}%) rotate(${spread * 7}deg) translateY(${Math.abs(spread) * 6}%) scale(${pos === 0 ? 1.08 : 1 - pos * 0.03})`,
+              zIndex: n - pos,
+            }}
+          >
+            {it.src ? <img src={it.src} alt="" loading="lazy" /> : <em>{it.label}</em>}
+            {it.video && <b className="st-deck-play"><Icon name="play" size={12} /></b>}
+            <small>{it.label}</small>
+          </span>
+        );
+      })}
+    </Link>
+  );
+}
+
+// Contact: friendly reply card with the live time in Manila
+export function ReplyCard() {
+  const fmt = () => {
+    try {
+      return new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit" }).format(new Date());
+    } catch (e) {
+      return "";
+    }
+  };
+  const [time, setTime] = useState(fmt);
+  useEffect(() => {
+    const t = setInterval(() => setTime(fmt()), 20000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="st-reply">
+      <div className="st-reply-top">
+        <span className="st-pulse" aria-hidden="true"></span>
+        <span>We read every message</span>
+      </div>
+      <strong>Usually replies within 1 working day</strong>
+      {time && <p className="st-reply-time">It's <b>{time}</b> in Manila</p>}
+      <div className="st-reply-actions">
+        {company.whatsapp && (
+          <a className="st-watch" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">
+            WhatsApp us <Arrow size={13} />
+          </a>
+        )}
+        <a className="st-reply-mail" href={`mailto:${company.email}`}>Email</a>
+      </div>
+    </div>
   );
 }

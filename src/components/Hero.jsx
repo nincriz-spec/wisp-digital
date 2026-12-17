@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "./Icon.jsx";
+import HaloArt from "./HaloArt.jsx";
 import { offer } from "../offer.js";
 import { PhoneAd } from "../pages/Packages.jsx";
-import { Ghost, MARK, Pill, Star } from "./Studio.jsx";
+import { Ghost, MARK, Pill, Star, OrbitDot } from "./Studio.jsx";
 
 // Small decorative pieces (kept for older pages)
 export function Sparkle({ className = "" }) {
@@ -54,11 +55,12 @@ export default function Hero() {
       <div className="container st-slides">
         {/* Slide 1: statement */}
         <div {...slideProps(0)}>
+          <HaloArt kind="fire" className="ha-hero" />
           <h1 className="st-big st-hero-title">
             <span className="st-line">Look Premium</span>
             <span className="st-line st-line-2">
               <span>Grow</span>
-              <img className="st-mark" src={MARK} alt="" width="480" height="259" />
+              <OrbitDot />
               <span className="st-gold">Faster</span>
             </span>
           </h1>
