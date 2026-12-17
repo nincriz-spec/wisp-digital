@@ -841,7 +841,7 @@ h1, h2, h3, h4, .page-title, .of-pricing-title, .of-card-name, .package-tagline,
 }
 @media (prefers-reduced-motion: reduce) { .st-reply, .st-pulse::after { animation: none !important; } }
 /* Work: move the card deck above the gold orb */
-.st-aside:has(.st-deck) { right: auto; left: 36%; }
+.st-aside:has(.st-deck) { right: auto; left: 50%; }
 @media (max-width: 860px) {
   .st-aside:has(.st-deck) { left: auto; }
 }
