@@ -150,28 +150,122 @@ function ProfileDialog({ member, onClose }) {
   );
 }
 
-export function TeamGrid() {
+// Team groups shown as swipeable slides. Names are matched to data.js.
+const TEAM_GROUPS = [
+  { label: "Founders", names: ["Crizel", "Loraine"] },
+  { label: "Canada Team", names: ["Rex", "Genievive"] },
+];
+
+function groupTeam() {
+  const used = new Set();
+  const groups = TEAM_GROUPS.map((g) => {
+    const members = team.filter((m) => g.names.some((n) => m.name.toLowerCase().startsWith(n.toLowerCase())));
+    members.forEach((m) => used.add(m.name));
+    return { label: g.label, members };
+  }).filter((g) => g.members.length);
+  const rest = team.filter((m) => !used.has(m.name));
+  if (rest.length) groups.push({ label: "Team", members: rest });
+  return groups;
+}
+
+function MemberCard({ member, onOpen }) {
+  return (
+    <button type="button" className="tmc" onClick={() => onOpen(member)} aria-haspopup="dialog">
+      {member.photo ? (
+        <img className="tmc-photo" src={member.photo} alt={member.name} loading="lazy" />
+      ) : (
+        <span className="tmc-photo tmc-initial" aria-hidden="true">{member.name.charAt(0)}</span>
+      )}
+      <span className="tmc-shade" aria-hidden="true" />
+      <span className="tmc-info">
+        <span className="tmc-role">{member.role}</span>
+        <span className="tmc-name">{member.name}</span>
+      </span>
+      <span className="tmc-go" aria-hidden="true"><Icon name="arrow" size={16} /></span>
+    </button>
+  );
+}
+
+// About page: Founders first, swipe (or tap the tabs/arrows) for the Canada Team.
+// Home page: <TeamGrid founders /> shows only the founders + a link to About.
+export function TeamGrid({ founders = false }) {
   const [selected, setSelected] = useState(null);
+  const [idx, setIdx] = useState(0);
+  const trackRef = useRef(null);
+  const groups = groupTeam();
+
+  const go = (i) => {
+    const el = trackRef.current;
+    const n = Math.max(0, Math.min(groups.length - 1, i));
+    setIdx(n);
+    if (el) el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
+  };
+  const onScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const n = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+    if (n !== idx) setIdx(n);
+  };
+
+  if (founders) {
+    const first = groups[0];
+    return (
+      <>
+        <div className="team tm-team reveal">
+          {first.members.map((m) => <MemberCard member={m} onOpen={setSelected} key={m.name} />)}
+        </div>
+        <div className="tm-more reveal">
+          <Link to="/about#team" className="st-ghost">
+            Meet the whole team <Icon name="arrow" size={14} />
+          </Link>
+        </div>
+        <ProfileDialog member={selected} onClose={() => setSelected(null)} />
+      </>
+    );
+  }
 
   return (
     <>
-      <div className="team">
-        {team.map((member) => (
-          <button
-            type="button"
-            className={`member reveal ${member.photo ? "has-photo" : ""}`}
-            key={member.name}
-            onClick={() => setSelected(member)}
-            aria-haspopup="dialog"
-          >
-            <Avatar member={member} />
-            <h3>{member.name}</h3>
-            <p>{member.role}</p>
-            <span className="member-view">
-              View profile <Icon name="arrow" size={12} />
+      <div className="tm reveal">
+        {groups.length > 1 && (
+          <div className="tm-tabs" role="tablist" aria-label="Team groups">
+            {groups.map((g, i) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={i === idx}
+                className={`tm-tab ${i === idx ? "is-on" : ""}`}
+                onClick={() => go(i)}
+                key={g.label}
+              >
+                <small>{String(i + 1).padStart(2, "0")}</small> {g.label}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="tm-track" ref={trackRef} onScroll={onScroll}>
+          {groups.map((g) => (
+            <div className="tm-slide" key={g.label} aria-label={g.label}>
+              <div className="team tm-team">
+                {g.members.map((m) => <MemberCard member={m} onOpen={setSelected} key={m.name} />)}
+              </div>
+            </div>
+          ))}
+        </div>
+        {groups.length > 1 && (
+          <div className="tm-nav">
+            <button type="button" className="tm-arrow" onClick={() => go(idx - 1)} disabled={idx === 0} aria-label="Previous team">
+              <Icon name="arrow" size={16} />
+            </button>
+            <span className="tm-dots">
+              {groups.map((g, i) => <i className={i === idx ? "is-on" : ""} key={g.label} />)}
             </span>
-          </button>
-        ))}
+            <button type="button" className="tm-arrow" onClick={() => go(idx + 1)} disabled={idx === groups.length - 1} aria-label="Next team">
+              <Icon name="arrow" size={16} />
+            </button>
+          </div>
+        )}
+        {groups.length > 1 && idx === 0 && <p className="tm-hint">Swipe to meet the {groups[1].label} →</p>}
       </div>
       <ProfileDialog member={selected} onClose={() => setSelected(null)} />
     </>

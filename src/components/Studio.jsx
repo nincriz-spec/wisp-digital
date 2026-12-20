@@ -511,6 +511,12 @@ export function VideoStage({ number = "04", standalone = false }) {
 // Cards that stack on top of each other while you scroll
 const GRADS = ["st-g1", "st-g2", "st-g3"];
 
+// Phone screenshots for the cinematic site cards. Add more by project title (lowercase, letters/numbers only).
+const SITE_PHONES = {
+  itravel: "/work/sites/itravel-phone.jpg",
+};
+const siteKey = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
 export function WorkStack({ withAds = true, withVideos = true }) {
   const stackRef = useRef(null);
 
@@ -545,7 +551,36 @@ export function WorkStack({ withAds = true, withVideos = true }) {
 
   return (
     <div className="st-stack" ref={stackRef}>
-      {projects.map((p, i) => (
+      {projects.map((p, i) => {
+        const phone = p.phone || SITE_PHONES[siteKey(p.title)];
+        if (phone) {
+          return (
+            <article className="st-wcard st-cine" key={p.title}>
+              <span className="st-cine-amb" style={{ backgroundImage: `url(${phone})` }} aria-hidden="true" />
+              <span className="st-cine-wm" aria-hidden="true">{p.title}</span>
+              <div className="st-cine-stage" aria-hidden="true">
+                <span className="st-cine-ph is-back"><img src={phone} alt="" loading="lazy" /><i /></span>
+                <span className="st-cine-ph"><img src={phone} alt="" loading="lazy" /><i /></span>
+              </div>
+              <div className="st-cine-info">
+                <span className="st-yr">{num()} · {p.category}</span>
+                <h3>{p.title}<em>.</em></h3>
+                {p.headline && <p className="st-cine-quote">“{p.headline}”</p>}
+                <p className="st-cine-text">{p.text}</p>
+                <div className="st-cine-meta">
+                  <span><small>We did</small>{p.did || "Design · Build"}</span>
+                  {p.link && <span className="st-cine-live"><b /> Live</span>}
+                  {p.link && (
+                    <a className="st-cine-go" href={p.link} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${p.title}`}>
+                      <Arrow size={15} />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        }
+        return (
         <article className="st-wcard" key={p.title}>
           <div className={`st-vis ${GRADS[i % GRADS.length]}`}>
             {p.image ? (
@@ -571,7 +606,8 @@ export function WorkStack({ withAds = true, withVideos = true }) {
             </div>
           </div>
         </article>
-      ))}
+        );
+      })}
 
       {withAds && (
         <article className="st-wcard">

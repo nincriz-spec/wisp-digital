@@ -47,7 +47,7 @@ export default function Home() {
       <section className="st-sec" id="team">
         <div className="container">
           <StudioHead chip="Meet the team" title="The people behind" gold="Wisp." text="A small, founder-led team. Tap a card to meet us." />
-          <TeamGrid />
+          <TeamGrid founders />
         </div>
       </section>
 

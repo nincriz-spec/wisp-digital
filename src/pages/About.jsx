@@ -123,7 +123,7 @@ export default function About() {
       {/* Team */}
       <section className="st-sec" id="team">
         <div className="container">
-          <StudioHead chip="Our team" title="The people behind" gold="Wisp." text="Tap a card to read more about each of us." />
+          <StudioHead chip="Meet the team" title="The people behind" gold="Wisp." text="Our founders, plus our team in Canada. Swipe to meet everyone." />
           <TeamGrid />
         </div>
       </section>

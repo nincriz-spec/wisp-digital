@@ -15,51 +15,61 @@ function CheckCircle() {
 
 export function PhoneAd() {
   return (
-    <div className="of-phone-wrap" aria-hidden="true">
-      <div className="of-phone">
-        <div className="of-notch"></div>
-        <div className="of-screen">
-          <div className="of-post-head">
-            <span className="of-avatar"></span>
-            <span>
+    <div className="of-phone-wrap pa" aria-hidden="true">
+      <span className="pa-halo" />
+      <div className="pa-phone">
+        <span className="pa-island" />
+        <div className="pa-screen">
+          <div className="pa-head">
+            <span className="pa-avatar">W</span>
+            <span className="pa-who">
               <strong>Your Business</strong>
-              <small>Sponsored · 🌐</small>
+              <small>Sponsored</small>
             </span>
+            <span className="pa-dots">•••</span>
           </div>
-          <p className="of-post-text">
-            Sunset views, fresh food, and rooms ready for you this weekend. Message us to book! 🌴
-          </p>
-          <div className="of-post-image">
-            <span className="of-sun"></span>
-            <span className="of-sea"></span>
-            <span className="of-sand"></span>
+          <p className="pa-copy">Sea-view rooms, sunset dinners and slow mornings. Your weekend escape starts here.</p>
+          <div className="pa-art">
+            <span className="pa-sky" />
+            <span className="pa-sun" />
+            <span className="pa-sea" />
+            <span className="pa-glint" />
+            <span className="pa-shore" />
+            <span className="pa-label">Weekend escape</span>
+            <span className="pa-statement">Your weekend,<br /><em>elevated.</em></span>
           </div>
-          <div className="of-post-cta">
-            <span>Book your stay</span>
+          <div className="pa-cta">
+            <span>
+              <small>yourbusiness.com</small>
+              Book your stay
+            </span>
             <em>Send message</em>
           </div>
-          <div className="of-post-like">👍 Like</div>
+          <div className="pa-actions">
+            <span>♡ Like</span><span>Comment</span><span>Share</span>
+          </div>
         </div>
       </div>
 
-      <div className="of-bubble of-bubble-1">
-        <span className="of-bubble-icon is-blue">
-          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 3C6.5 3 2 7 2 12c0 2.6 1.2 4.9 3.2 6.5V22l3.3-1.8c1.1.3 2.3.5 3.5.5 5.5 0 10-4 10-9s-4.5-9-10-9z" /></svg>
+      <div className="pa-note pa-note-1">
+        <span className="pa-ico is-blue">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 3C6.5 3 2 7 2 12c0 2.6 1.2 4.9 3.2 6.5V22l3.3-1.8c1.1.3 2.3.5 3.5.5 5.5 0 10-4 10-9s-4.5-9-10-9z" /></svg>
         </span>
-        <span>
-          <small>New message</small>
+        <span className="pa-txt">
+          <small>Messenger <i>now</i></small>
           Is this Saturday still available?
         </span>
       </div>
-      <div className="of-bubble of-bubble-2">
-        <span className="of-bubble-icon is-green">
-          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" /></svg>
+      <div className="pa-note pa-note-2">
+        <span className="pa-ico is-green">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" /></svg>
         </span>
-        <span>
-          <small>WhatsApp</small>
+        <span className="pa-txt">
+          <small>WhatsApp <i>now</i></small>
           Hi! How much is it per night?
         </span>
       </div>
+      <div className="pa-tag"><b /> Ads that bring in messages, not just likes.</div>
     </div>
   );
 }
