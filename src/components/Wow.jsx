@@ -4,6 +4,7 @@
 //   - Gold cursor + magnetic buttons (computers only)
 //   - Spotlight + 3D tilt on cards, glowing footer wordmark
 import { Fragment, useEffect, useRef, useState } from "react";
+import { startGoldField } from "../gold-field.js";
 import { useLocation, useNavigate } from "react-router-dom";
 import { startFire } from "../fire.js";
 
@@ -198,9 +199,16 @@ function Pointer() {
   );
 }
 
+function GoldField() {
+  const ref = useRef(null);
+  useEffect(() => startGoldField(ref.current), []);
+  return <canvas ref={ref} className="wow-field" aria-hidden="true" />;
+}
+
 export default function WowEffects() {
   return (
     <>
+      <GoldField />
       <Intro />
       <Pointer />
     </>
