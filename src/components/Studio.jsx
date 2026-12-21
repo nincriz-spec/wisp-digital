@@ -512,8 +512,13 @@ export function VideoStage({ number = "04", standalone = false }) {
 const GRADS = ["st-g1", "st-g2", "st-g3"];
 
 // Phone screenshots for the cinematic site cards. Add more by project title (lowercase, letters/numbers only).
+// Use one screenshot, or two: [front phone, back phone].
 const SITE_PHONES = {
-  itravel: "/work/sites/itravel-phone.jpg",
+  itravel: ["/work/sites/itravel-phone.jpg", "/work/sites/itravel-phone-2.jpg"],
+};
+// Optional logo images that replace the title on the cinematic site cards.
+const SITE_LOGOS = {
+  itravel: "/work/sites/itravel-logo.svg",
 };
 const siteKey = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -552,19 +557,25 @@ export function WorkStack({ withAds = true, withVideos = true }) {
   return (
     <div className="st-stack" ref={stackRef}>
       {projects.map((p, i) => {
-        const phone = p.phone || SITE_PHONES[siteKey(p.title)];
+        const shots = [].concat(p.phone || SITE_PHONES[siteKey(p.title)] || []);
+        const phone = shots[0];
+        const phoneBack = shots[1] || shots[0];
         if (phone) {
           return (
             <article className="st-wcard st-cine" key={p.title}>
               <span className="st-cine-amb" style={{ backgroundImage: `url(${phone})` }} aria-hidden="true" />
               <span className="st-cine-wm" aria-hidden="true">{p.title}</span>
               <div className="st-cine-stage" aria-hidden="true">
-                <span className="st-cine-ph is-back"><img src={phone} alt="" loading="lazy" /><i /></span>
+                <span className="st-cine-ph is-back"><img src={phoneBack} alt="" loading="lazy" /><i /></span>
                 <span className="st-cine-ph"><img src={phone} alt="" loading="lazy" /><i /></span>
               </div>
               <div className="st-cine-info">
                 <span className="st-yr">{num()} · {p.category}</span>
-                <h3>{p.title}<em>.</em></h3>
+                {SITE_LOGOS[siteKey(p.title)] ? (
+                  <h3 className="st-cine-logo"><img src={SITE_LOGOS[siteKey(p.title)]} alt={p.title} /></h3>
+                ) : (
+                  <h3>{p.title}<em>.</em></h3>
+                )}
                 {p.headline && <p className="st-cine-quote">“{p.headline}”</p>}
                 <p className="st-cine-text">{p.text}</p>
                 <div className="st-cine-meta">
