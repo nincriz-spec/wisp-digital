@@ -56,7 +56,7 @@ function buildShapes(n) {
     C[i * 3 + 1] = (r() - 0.5) * 1.6;
     C[i * 3 + 2] = Math.sin(ang) * dist;
     delay[i] = r() * 0.35;
-    size[i] = r() < 0.08 ? 3.2 : 1.3 + r() * 1.1;
+    size[i] = r() < 0.06 ? 2.6 : 1.0 + r() * 0.9;
   }
   // Lines: link each globe point to its 2 nearest neighbours
   const pairs = [];
@@ -76,10 +76,10 @@ function buildShapes(n) {
 }
 
 const SHADES = [
-  [196, 140, 52, 0.45],
-  [222, 170, 70, 0.65],
-  [240, 192, 88, 0.85],
-  [255, 228, 150, 1],
+  [184, 144, 74, 0.32],
+  [205, 168, 104, 0.48],
+  [222, 190, 130, 0.64],
+  [240, 220, 176, 0.82],
 ];
 
 export function startGoldField(canvas) {
@@ -130,7 +130,7 @@ export function startGoldField(canvas) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     // breathing glow: brighter, then dimmer, then brighter again (~6s)
-    ctx.globalAlpha = reduce ? 0.8 : 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(time * (Math.PI * 2 / 6)));
+    ctx.globalAlpha = reduce ? 0.7 : 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(time * (Math.PI * 2 / 8)));
     for (const b of buckets) b.length = 0;
 
     for (let i = 0; i < N; i++) {
@@ -163,7 +163,7 @@ export function startGoldField(canvas) {
     if (lineA > 0.02) {
       const maxLen = small ? 70 : 95;
       ctx.lineWidth = 0.7;
-      ctx.strokeStyle = `rgba(230, 178, 74, ${0.34 * lineA})`;
+      ctx.strokeStyle = `rgba(222, 190, 130, ${0.22 * lineA})`;
       ctx.beginPath();
       const pr = S.pairs;
       for (let q = 0; q < pr.length; q += 2) {

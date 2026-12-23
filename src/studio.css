@@ -1212,3 +1212,43 @@ main, .st-footer { position: relative; z-index: 1; }
 .st-cine-logo img { display: block; height: clamp(54px, 5.6vw, 70px); width: auto; filter: drop-shadow(0 6px 24px rgba(240, 192, 88, 0.18)); }
 @media (max-width: 760px) { .st-cine-logo img { height: 54px; } }
 @media (max-width: 760px) { .st-cine-stage { top: 12px; height: 250px; } .st-cine-ph { width: 118px; left: 120px; } .st-cine-ph.is-back { left: 16px; top: 26px; } }
+
+/* ==========================================================
+   Refined luxe v1: same site, quieter and more expensive
+   ========================================================== */
+:root {
+  --st-gold: #D9B677; --st-gold-2: #B8904A; --st-gold-soft: #EBD3A0;
+  --st-gold-text: linear-gradient(100deg, #F1E0B8 0%, #D9B677 50%, #B8904A 100%);
+  --st-text: #EEE8DC; --st-muted: #A6AFBF;
+  --st-line: rgba(255, 255, 255, 0.06); --st-line-2: rgba(255, 255, 255, 0.11);
+}
+/* lighter, more elegant headlines */
+.st-head h2, .st-slide-title, .st-vtitle, .st-panel-copy h2, .st-define-word, .of-pricing-title, .section-head h2, .st-statement h1, .st-statement-title { font-weight: 400 !important; letter-spacing: -0.045em; }
+.st-cine-info h3, .st-info h3 { font-weight: 300 !important; }
+.st-head p, .st-lede, .st-slide-lede { font-weight: 300; line-height: 1.7; }
+/* calmer labels */
+.st-chip, .st-chip-sm { font-size: 10.5px !important; letter-spacing: 0.22em !important; font-weight: 500 !important; }
+/* more air between sections */
+.st-sec, .section { padding-top: clamp(100px, 12vw, 170px) !important; padding-bottom: clamp(100px, 12vw, 170px) !important; }
+.st-head { margin-bottom: 72px; }
+/* buttons: champagne, slimmer */
+.st-pill { font-weight: 500 !important; letter-spacing: 0.01em; background: linear-gradient(135deg, #EBD3A0, #C9A465) !important; box-shadow: 0 10px 30px -14px rgba(217, 182, 119, 0.55) !important; }
+.st-ghost { border-color: rgba(217, 182, 119, 0.35) !important; font-weight: 400 !important; }
+/* hairline frames, softer glows */
+.st-wcard, .st-card, .st-value, .st-mv-card, .of-card, .package, .how-card, .tmc { outline-color: rgba(217, 182, 119, 0.13); }
+.st-wcard.st-cine, .st-wcard:not(.st-cine), .st-vcard { border-color: rgba(217, 182, 119, 0.2) !important; }
+.st-cine::before { opacity: 0.8; }
+.st-cine-ph { box-shadow: inset 0 0 0 1px rgba(235, 211, 160, 0.7), 0 40px 60px -22px rgba(0, 0, 0, 0.9), 0 0 50px -14px rgba(217, 182, 119, 0.4); }
+.of-card.is-popular, .package.is-featured { box-shadow: 0 30px 70px -40px rgba(217, 182, 119, 0.45) !important; }
+.ha-hero { opacity: 0.85; }
+.wow-field { opacity: 0.75; }
+@media (max-width: 760px) { .wow-field { opacity: 0.55; } }
+/* signature touch: gold words become an elegant serif italic */
+h1 .st-gold, h2 .st-gold, h3 .st-gold, .st-slide-title .st-gold, .st-define-word .st-gold, b .st-gold, .wow-wd.is-gold {
+  font-family: "Cormorant Garamond", "Times New Roman", serif; font-style: italic; font-weight: 500; letter-spacing: -0.01em; font-size: 1.12em; padding-right: 0.06em;
+}
+/* quieter navigation */
+.st-nav a, .st-links a { font-weight: 400 !important; letter-spacing: 0.01em; }
+/* fine film grain for a printed, expensive feel */
+body::after { content: ""; position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
